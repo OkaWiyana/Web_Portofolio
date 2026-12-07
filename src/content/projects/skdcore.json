@@ -1,0 +1,27 @@
+{
+  "slug": "skdcore",
+  "title": "SKDCORE - CAT SKD Simulation",
+  "description": "Platform Computer Assisted Test (CAT) simulasi ujian SKD CPNS privat dan modern yang meniru secara presisi antarmuka resmi CAT BKN, dilengkapi pembahasan soal mendalam, grafik analisis perkembangan skor, serta panel admin manajemen paket dan bank soal.",
+  "problem": "Persiapan menghadapi seleksi CPNS melalui buku cetak maupun latihan mandiri sering kali terkendala minimnya simulasi yang benar-benar menyerupai antarmuka, navigasi, dan tekanan waktu sistem CAT BKN. Selain itu, peserta kesulitan melacak perkembangan skor lintas sesi secara terstruktur, sementara proses mengubah ratusan soal dari buku fisik menjadi paket try out digital memerlukan waktu lama jika dikelola secara manual.",
+  "features": [
+    "Authentic CAT BKN Exam Engine: Antarmuka ujian digital presisi dengan skema warna biru dongker dan tata letak resmi BKN, dilengkapi filter kategori (TWK, TIU, TKP), indikator status nomor soal, mode drilling per subtes, serta timer realtime anti-reset berbasis timestamp.",
+    "Official BKN Scoring & Analytics Dashboard: Perhitungan skor dan ambang batas kelulusan otomatis sesuai standar KepmenPAN-RB (110 soal, skor maksimal 550, passing grade 311), dilengkapi grafik SVG interaktif untuk memantau tren perkembangan nilai tiap subtes.",
+    "Offline-First History & Detailed Review: Penyimpanan riwayat skor dan jawaban mandiri di browser (localStorage) dengan proteksi kuota otomatis, serta halaman pembahasan rinci yang mendukung bobot skor TKP (1–5), notasi rumus matematika, dan fitur Image Lightbox.",
+    "Protected Admin & Question Bank Panel: Panel pengelolaan terproteksi (/admin) untuk mengatur paket simulasi, fleksibilitas durasi ujian, serta butir soal dan pembahasan yang mendukung unggah media gambar langsung ke Vercel Blob Storage.",
+    "JSON Bulk Import & OCR Digitization Workflow: Fitur impor massal hingga 110 butir soal sekaligus dalam satu klik menggunakan format JSON terstruktur, dilengkapi panduan prompt AI OCR untuk mendigitasi soal dari buku cetak secara cepat.",
+    "Passcode-Based Private Access: Sistem otentikasi privat tanpa registrasi akun rumit menggunakan passcode terenkripsi (SHA-256 + Salt) dan HTTP-only cookie untuk memisahkan sesi akses peserta dan administrator."
+  ],
+  "impact": "Menghadirkan pengalaman simulasi ujian CAT SKD CPNS yang realistis dan responsif di perangkat desktop maupun mobile bagi kelompok belajar privat, mempercepat digitalisasi ratusan soal buku fisik menjadi paket try out interaktif dalam hitungan menit, serta memudahkan evaluasi capaian passing grade peserta secara terukur.",
+  "image": "skdcore.webp",
+  "tech": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS 4",
+    "Neon PostgreSQL",
+    "Vercel Blob",
+    "Lucide React"
+  ],
+  "github": "#",
+  "link": "#"
+}

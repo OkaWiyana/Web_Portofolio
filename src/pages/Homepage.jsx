@@ -1,12 +1,11 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Turnstile } from "@marsidev/react-turnstile";
 
 // CMS Data Imports
 import homeData from "../content/home/index.json";
-import { div, label, li, span } from "framer-motion/client";
 
 const experinceModules = import.meta.glob("../content/experience/*.json", {
   eager: true,
@@ -29,7 +28,16 @@ const skillModules = import.meta.glob("../content/skills/*.json", {
 });
 const skillsData = Object.values(skillModules).map((mod) => mod.default || mod);
 
+const reveal = {
+  // Keep opacity at 1 so sections jumped past via #anchor links never stay hidden.
+  initial: { y: 18 },
+  whileInView: { y: 0 },
+  viewport: { once: true, amount: "some" },
+  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+};
+
 const Homepage = () => {
+  const { hash } = useLocation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -42,7 +50,15 @@ const Homepage = () => {
   const turnstileRef = useRef(null);
   const turnstileSiteKey = import.meta.env.VITE_CLOUDFLARE_TURNSTILE_SITE_KEY;
 
-  // data pendidikan
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
+
   const eduData = [
     {
       period: "2022 - 2026",
@@ -68,7 +84,6 @@ const Homepage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (honeypot) {
-      // Bot trapped by honeypot
       setStatus("success");
       setFormData({ name: "", email: "", message: "" });
       return;
@@ -131,753 +146,705 @@ const Homepage = () => {
       setErrorMessage("Terjadi kesalahan koneksi. Silakan coba lagi nanti.");
     }
   };
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  // Process roles for TypeAnimation sequence
   const roleSequence = homeData.roles
-    ? homeData.roles.flatMap((role) => [role, 2000])
+    ? homeData.roles.flatMap((role) => [role, 2200])
     : [];
 
-  return (
-    <main id="content" className="homepage pb-10 overflow-hidden">
-      {/* Calm Ambient Background Glow */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/10 rounded-full blur-[140px]" />
-      </div>
+  const featuredProject = projectsData[0];
+  const secondaryProjects = projectsData.slice(1, 3);
+  const archiveProjects = projectsData.slice(3);
+  const contactEmail =
+    import.meta.env.VITE_CONTACT_EMAIL ||
+    homeData.email ||
+    "gungwiyana@gmail.com";
 
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section Home Start */}
+  return (
+    <main id="content" className="bg-paper dark:bg-paper-dark">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Hero */}
         <section
           id="home"
-          className="min-h-screen flex md:flex-row flex-col items-center justify-between gap-10 pt-32"
+          className="pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 border-b border-rule dark:border-rule-dark"
         >
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="md:w-1/2 text-center md:text-left z-10"
-          >
-            <h1 className="text-lg md:text-xl font-semibold text-primary mb-2">
-              Hello Everyone, I'm
-            </h1>
-            <h2 className="text-4xl md:text-6xl font-bold mb-4 text-slate-900 dark:text-white leading-tight">
-              I Gusti Lanang <br />
-              <span className="text-gradient">Oka Wiyana</span>
-            </h2>
-            <h3 className="text-xl md:text-2xl font-medium text-slate-700 dark:text-white/80 mb-6 flex flex-col md:flex-row gap-2">
-              <span>I'm a</span>
-              {roleSequence.length > 0 && (
-                <TypeAnimation
-                  sequence={roleSequence}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                  className="text-primary font-bold"
-                />
-              )}
-            </h3>
-            <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-lg leading-relaxed">
-              {homeData.heroText ||
-                "Bridging technology, design, and visual arts to create impactful digital products"}
-            </p>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-8">
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                href="https://drive.usercontent.google.com/download?id=1hHgx6PtQHHck3NFzWYPdFCd0HEjp8dUp"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-8 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 text-sm"
-              >
-                Download CV <i className="ri-download-2-line"></i>
-              </motion.a>
-              <a
-                href="#projects"
-                className="group hover:scale-105 active:scale-95 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-400 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:border-primary/40 font-semibold text-sm transition-all duration-300"
-              >
-                <span>View Projects</span>
-                <i className="ri-arrow-right-line inline-block transition-transform duration-300 group-hover:translate-x-1.5"></i>
-              </a>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 lg:gap-12 items-center md:text-start text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="md:col-span-7"
+            >
+              <h1 className="font-display text-[clamp(2.65rem,5.8vw,4.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-ink dark:text-ink-dark mb-5">
+                I Gusti Lanang
+                <br />
+                Oka Wiyana
+              </h1>
 
-            {/* Core Tech Stack Highlights (Menyeimbangkan ruang kosong desktop) */}
-            <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-left">
-              <p className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3 text-center md:text-left">
-                Core Technologies
+              <p className="text-lg sm:text-xl text-ink dark:text-ink-dark font-semibold mb-6 min-h-[1.75em] flex items-center gap-3 justify-center md:justify-start">
+                <span
+                  className="w-6 h-0.5 bg-accent-fill dark:bg-accent-dark flex-shrink-0 rounded-full hidden md:block"
+                  aria-hidden="true"
+                />
+                {roleSequence.length > 0 && (
+                  <TypeAnimation
+                    sequence={roleSequence}
+                    wrapper="span"
+                    speed={50}
+                    repeat={Infinity}
+                    className="text-accent dark:text-accent-dark"
+                  />
+                )}
               </p>
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+
+              <p className="text-base sm:text-lg text-muted dark:text-muted-dark max-w-xl leading-relaxed mb-9">
+                {homeData.heroText ||
+                  "Bridging technology, design, and visual arts to create impactful digital products"}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 justify-center md:justify-start">
+                <a
+                  href="https://drive.usercontent.google.com/download?id=1hHgx6PtQHHck3NFzWYPdFCd0HEjp8dUp"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-6 rounded-lg bg-accent-fill dark:bg-accent-fill-dark text-white font-semibold text-sm hover:bg-accent-fill-hover dark:hover:bg-accent-fill-dark-hover hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  <span>Unduh CV</span>
+                  <i
+                    className="ri-download-2-line text-base"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <a
+                  href="#projects"
+                  className="min-h-[46px] inline-flex items-center px-6 rounded-lg border border-control-border dark:border-control-border-dark text-ink dark:text-ink-dark font-medium text-sm hover:border-accent dark:hover:border-accent-dark hover:bg-surface dark:hover:bg-surface-dark hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  Lihat Proyek
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="md:col-span-5 flex justify-center md:justify-end"
+            >
+              {homeData.heroImage && (
+                <div className="relative w-full max-w-[340px] sm:max-w-[360px] md:max-w-[320px] lg:max-w-[400px] aspect-[5/6] pt-5 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark rounded-2xl overflow-hidden">
+                  {/* Static subtle studio tone directly behind portrait */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent dark:from-black/35 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <img
+                    src={`/images/hero/${homeData.heroImage}`}
+                    alt="I Gusti Lanang Oka Wiyana"
+                    fetchPriority="high"
+                    width="400"
+                    height="480"
+                    style={{ objectPosition: "49% top" }}
+                    className="relative z-10 w-full h-full object-cover"
+                  />
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* About */}
+        <motion.section
+          {...reveal}
+          id="about"
+          className="py-16 sm:py-20 lg:py-24 border-b border-rule dark:border-rule-dark"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-14 items-center">
+            <div className="md:col-span-7 order-1 md:order-2">
+              <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-6">
+                Tentang Saya
+              </h2>
+              <p className="text-muted dark:text-muted-dark text-base sm:text-lg leading-[1.72] max-w-2xl mb-8">
+                Saya merupakan lulusan Sarjana Terapan Teknologi Rekayasa
+                Perangkat Lunak dari Politeknik Negeri Bali yang memiliki
+                antusiasme tinggi terhadap perkembangan dunia teknologi dan AI.
+                Sebagai seseorang yang menyukai eksplorasi digital, saya senang
+                merancang antarmuka yang intuitif sekaligus membangun sistem
+                yang fungsional dan optimal. Di luar dunia koding, saya
+                menyalurkan kreativitas melalui hobi fotografi dan menjaga
+                keseimbangan energi dengan rutin berlari. Bagi saya, ketelitian
+                di jalur lari dan ketajaman lensa kamera membantu saya melihat
+                detail-detail kecil yang juga penting dalam menciptakan solusi
+                digital yang berdampak.
+              </p>
+
+              <div className="flex flex-wrap gap-2.5">
                 {[
-                  { name: "React", icon: "ri-reactjs-line" },
-                  { name: "JavaScript", icon: "ri-javascript-line" },
-                  { name: "Laravel", icon: "ri-fire-line" },
-                  { name: "PHP", icon: "ri-code-s-slash-line" },
-                  { name: "Tailwind CSS", icon: "ri-paint-brush-line" },
-                  { name: "Node.js", icon: "ri-server-line" },
-                  { name: "UI/UX Design", icon: "ri-layout-masonry-line" },
-                  { name: "Photography", icon: "ri-camera-3-fill" },
-                ].map((tech, i) => (
-                  <span
-                    key={i}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+                  {
+                    name: "Instagram",
+                    label: "Instagram Profile",
+                    url: "https://www.instagram.com/wiyana_12",
+                  },
+                  {
+                    name: "Facebook",
+                    label: "Facebook Profile",
+                    url: "https://web.facebook.com/oka.wiyana.7/",
+                  },
+                  {
+                    name: "TikTok",
+                    label: "TikTok Profile",
+                    url: "https://www.tiktok.com/@iglow_12",
+                  },
+                  {
+                    name: "LinkedIn",
+                    label: "LinkedIn Profile",
+                    url: "https://www.linkedin.com/in/okawiyana/",
+                  },
+                  {
+                    name: "GitHub",
+                    label: "GitHub Profile",
+                    url: "https://github.com/OkaWiyana",
+                  },
+                ].map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    className="w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark flex items-center justify-center text-ink dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark hover:text-accent dark:hover:text-accent-dark hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    <i className={`${tech.icon} text-primary`}></i>
-                    <span>{tech.name}</span>
-                  </span>
+                    <i
+                      className={`ri-${social.name.toLowerCase()}-fill text-lg`}
+                      aria-hidden="true"
+                    ></i>
+                  </a>
                 ))}
               </div>
             </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="md:w-1/2 flex justify-center relative items-end min-h-[420px] md:min-h-[500px]"
-          >
-            {/* Ambient Back Glow */}
-            <div className="absolute -inset-6 bg-gradient-to-tr from-primary/20 via-secondary/10 to-transparent rounded-[3rem] blur-3xl -z-10" />
-
-            {/* Backdrop Pedestal & Anchored Badges */}
-            <div className="absolute bottom-0 w-[260px] sm:w-[300px] md:w-[350px] h-[320px] sm:h-[370px] md:h-[420px] pointer-events-none">
-              <div className="w-full h-full rounded-[2.5rem] bg-gradient-to-b from-primary/10 via-slate-100 to-slate-200/80 dark:from-primary/15 dark:via-slate-900 dark:to-slate-950 border border-slate-200/80 dark:border-slate-800 -z-0">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/25 via-transparent to-secondary/15 rounded-[2.5rem] blur-xl -z-10" />
-              </div>
-
-              {/* Floating Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="pointer-events-auto absolute -bottom-3 left-1/2 -translate-x-1/2 md:translate-x-0 md:-left-4 bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-xl rounded-xl px-4 py-2 flex items-center gap-2.5 backdrop-blur-md z-30 whitespace-nowrap"
-              >
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-                <div className="text-left">
-                  <p className="text-[9px] uppercase font-mono tracking-wider text-slate-400">
-                    Status
-                  </p>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
-                    Available for Work
-                  </p>
+            <div className="md:col-span-5 order-2 md:order-1 flex justify-center md:justify-start">
+              {homeData.aboutImage && (
+                <div className="relative w-full max-w-[340px] sm:max-w-[360px] md:max-w-[310px] lg:max-w-[390px] aspect-[5/6] pt-5 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark rounded-2xl overflow-hidden">
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent dark:from-black/40 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <img
+                    src={`/images/hero/${homeData.aboutImage}`}
+                    alt="Foto Oka Wiyana"
+                    loading="lazy"
+                    width="390"
+                    height="468"
+                    style={{ objectPosition: "47% top" }}
+                    className="relative z-10 w-full h-full object-cover"
+                  />
                 </div>
-              </motion.div>
-
-              {/* Floating Badge 2 */}
-              <motion.div
-                initial={{ opacity: 0, y: -15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                className="pointer-events-auto hidden sm:flex absolute -top-4 -right-16 md:-right-16 bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 shadow-xl rounded-xl px-3.5 py-2 items-center gap-2.5 backdrop-blur-md z-30 whitespace-nowrap"
-              >
-                <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold">
-                  <i className="ri-code-s-slash-line"></i>
-                </div>
-                <div className="text-left">
-                  <p className="text-[9px] uppercase font-mono tracking-wider text-slate-400">
-                    Specialty
-                  </p>
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
-                    Software & UI/UX
-                  </p>
-                </div>
-              </motion.div>
+              )}
             </div>
+          </div>
+        </motion.section>
 
-            {/* Foto Cutout Transparan Utuh (Kepala pop-out di atas kartu, bagian bawah mask fade) */}
-            {homeData.heroImage && (
-              <img
-                src={`/images/hero/${homeData.heroImage}`}
-                alt="I Gusti Lanang Oka Wiyana"
-                fetchPriority="high"
-                width="400"
-                height="500"
-                className="relative z-10 h-[380px] sm:h-[440px] md:h-[500px] max-w-none w-auto object-contain drop-shadow-2xl pointer-events-none [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
-              />
-            )}
-          </motion.div>
-        </section>
-        {/* Section Home End */}
-
-        {/* Section About Start */}
-        <section
-          id="about"
-          className="min-h-screen flex md:flex-row flex-col items-center gap-16 py-20"
+        {/* Skills (Spaced warm tonal tiles) */}
+        <motion.section
+          {...reveal}
+          id="skills"
+          className="py-16 sm:py-20 lg:py-24 border-b border-rule dark:border-rule-dark"
         >
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="md:w-1/2 flex justify-center relative items-end min-h-[380px] md:min-h-[460px]"
-          >
-            {/* Backdrop Pedestal About */}
-            <div className="absolute bottom-0 w-[240px] sm:w-[280px] md:w-[320px] h-[290px] sm:h-[340px] md:h-[380px] rounded-[2.5rem] bg-gradient-to-b from-primary/10 via-slate-100 to-slate-200/80 dark:from-primary/15 dark:via-slate-900 dark:to-slate-950 border border-slate-200/80 dark:border-slate-800 -z-0">
-              <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full -z-10" />
-            </div>
-
-            {homeData.aboutImage && (
-              <img
-                src={`/images/hero/${homeData.aboutImage}`}
-                alt="About Oka"
-                loading="lazy"
-                width="400"
-                height="460"
-                className="relative z-10 h-[350px] sm:h-[410px] md:h-[460px] w-auto object-contain drop-shadow-2xl pointer-events-none [mask-image:linear-gradient(to_bottom,black_85%,transparent)]"
-              />
-            )}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="md:w-1/2"
-          >
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-slate-900 dark:text-white">
-              About <span className="text-primary">Me</span>
+          <div className="mb-10 max-w-xl">
+            <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-3">
+              Teknologi & Tools
             </h2>
-            <p className="text-slate-700 dark:text-slate-300 text-lg leading-relaxed mb-6 text-justify">
-              Saya merupakan lulusan Sarjana Terapan Teknologi Rekayasa
-              Perangkat Lunak dari Politeknik Negeri Bali yang memiliki
-              antusiasme tinggi terhadap perkembangan dunia teknologi dan AI.
-              Sebagai seseorang yang menyukai eksplorasi digital, saya senang
-              merancang antarmuka yang intuitif sekaligus membangun sistem yang
-              fungsional dan optimal. Di luar dunia koding, saya menyalurkan
-              kreativitas melalui hobi fotografi dan menjaga keseimbangan energi
-              dengan rutin berlari. Bagi saya, ketelitian di jalur lari dan
-              ketajaman lensa kamera membantu saya melihat detail-detail kecil
-              yang juga penting dalam menciptakan solusi digital yang berdampak.
+            <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+              Bahasa, framework, dan tools yang biasa saya gunakan.
             </p>
-            <div className="flex gap-4 mt-8">
-              {[
-                {
-                  name: "Instagram",
-                  label: "Instagram Profile",
-                  url: "https://www.instagram.com/wiyana_12",
-                },
-                {
-                  name: "Facebook",
-                  label: "Facebook Profile",
-                  url: "https://web.facebook.com/oka.wiyana.7/",
-                },
-                {
-                  name: "TikTok",
-                  label: "TikTok Profile",
-                  url: "https://www.tiktok.com/@iglow_12",
-                },
-                {
-                  name: "LinkedIn",
-                  label: "LinkeIn Profile",
-                  url: "https://www.linkedin.com/in/okawiyana/",
-                },
-                {
-                  name: "GitHub",
-                  label: "Github Profile",
-                  url: "https://github.com/OkaWiyana",
-                },
-              ].map((social, index) => (
-                <a
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-11 h-11 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:border-primary/40 transition-all duration-300"
+          </div>
+
+          {skillsData.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
+              {skillsData.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="last:odd:col-span-2 sm:last:odd:col-span-1 p-4 rounded-xl border border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark flex items-center gap-3 hover:border-accent dark:hover:border-accent-dark hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <i
-                    className={`ri-${social.name.toLowerCase()}-fill text-xl`}
-                    aria-label={social.label}
-                  ></i>
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-        {/* Section About End */}
-
-        {/* Section Skills Start */}
-        <section id="skills" className="py-20 pb-32">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold mb-12 text-center text-slate-900 dark:text-white"
-          >
-            My <span className="text-primary">Skills</span>
-          </motion.h2>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-6"
-          >
-            {skillsData.map((skill, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className="glass-card p-4 rounded-xl flex items-center gap-4 hover:scale-105 transition-transform w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(20%-20px)]"
-              >
-                {skill.iconLight ? (
-                  <>
-                    {/* only ligth mode */}
-                    <img
-                      src={`/images/skills/${skill.iconLight}`}
-                      alt={skill.name}
-                      className="w-8 h-8 dark:hidden"
-                    />
-                    {/* only dark mode */}
+                  {skill.iconLight ? (
+                    <>
+                      <img
+                        src={`/images/skills/${skill.iconLight}`}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-7 h-7 flex-shrink-0 dark:hidden"
+                      />
+                      <img
+                        src={`/images/skills/${skill.icon}`}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-7 h-7 flex-shrink-0 hidden dark:block"
+                      />
+                    </>
+                  ) : (
                     <img
                       src={`/images/skills/${skill.icon}`}
-                      alt={skill.name}
-                      className="w-8 h-8 hidden dark:block"
+                      alt=""
+                      aria-hidden="true"
+                      className={`w-7 h-7 flex-shrink-0 ${
+                        skill.icon?.toLowerCase().includes("nextjs")
+                          ? "dark:invert"
+                          : ""
+                      }`}
                     />
-                  </>
-                ) : (
-                  /* default*/
-                  <img
-                    src={`/images/skills/${skill.icon}`}
-                    alt={skill.name}
-                    className="w-8 h-8"
-                  />
-                )}
-                <span className="text-slate-900 dark:text-white font-medium">
-                  {skill.name}
-                </span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </section>
-        {/* Section Skills End */}
-
-        {/* Section Experience Start */}
-        <section id="experience" className="py-20">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="flex flex-col md:flex-row justify-between items-start gap-10 md:gap-16 max-w-5xl mx-auto"
-          >
-            <div className="text-center md:w-4/12 md:text-start">
-              <h2 className="text-base uppercase text-primary font-semibold">
-                carrer path
-              </h2>
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-                Experience
-              </h1>
-              <p className="dark:text-slate-400 text-slate-600 text-base leading-relaxed">
-                Rekam jejak pengalaman kerja, kontribusi profesional, dan
-                implementasi sistem nyata.
-              </p>
-            </div>
-            <div className="md:w-6/12 w-full">
-              {experinceData.map((experience, index) => (
-                <div
-                  key={index}
-                  className={`relative pl-8 ${index !== experinceData.length - 1 ? "pb-8" : "pb-0"}`}
-                >
-                  {index !== experinceData.length - 1 && (
-                    <span className="absolute left-[6px] top-3.5 -bottom-2 w-[2px] bg-slate-300 dark:bg-slate-800" />
                   )}
-                  <span
-                    className={`absolute left-0 top-[7px] w-3.5 h-3.5 rounded-full border-2 z-10 ${experience.isCurrent ? "bg-primary border-white dark:border-slate-950 ring-4 ring-primary/20 " : "bg-slate-300 dark:bg-slate-700 border-white dark:border-slate-950"}`}
-                  />
-                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span className="text-primary text-lg font-mono font-semibold">
-                      {experience.period}
-                    </span>
-                    <span className="border border-slate-300 dark:border-slate-700 rounded-md px-2 py-0.5 text-xs bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-                      {experience.employmentType}
-                    </span>
-                    <span className="border border-slate-300 dark:border-slate-700 rounded-md text-xs px-2 py-0.5 bg-slate-200 dark:bg-slate-900">
-                      <i className="ri-map-pin-5-fill text-red-600">
-                        <span className="pl-2 dark:text-green-500 text-green-600">
-                          {experience.location} | {experience.workType}
-                        </span>
-                      </i>
-                    </span>
-                  </div>
-                  <h2 className="font-bold text-xl">{experience.role}</h2>
-                  <h3 className="font-semibold text-slate-700 dark:text-slate-300 pt-1">
-                    {experience.company}
-                  </h3>
-                  {/* <p className="text-justify text-slate-600 dark:text-slate-400 py-3">
-                    {experience.description}
-                  </p> */}
-                  {experience.description && (
-                    <ul className="py-2.5 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                      {Array.isArray(experience.description) ? (
-                        experience.description.map((desc, i) => (
-                          <li key={i} className="flex items-start gap-2.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-slate-800 dark:bg-slate-600 mt-2 flex-shrink-0" />
-                            <span className="leading-relaxed text-justify">
-                              {desc}
-                            </span>
-                          </li>
-                        ))
-                      ) : (
-                        <li className="leading-relaxed text-justify">
-                          {experience.description}
-                        </li>
-                      )}
-                    </ul>
-                  )}
-                  {experience.skills && experience.skills.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 mt-2">
-                      {experience.skills.map((skill, i) => (
-                        <span
-                          key={skill}
-                          className="border text-xs border-slate-400 dark:border-slate-600 rounded-md px-2 py-0.5 bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                  <span className="text-sm font-medium text-ink dark:text-ink-dark truncate">
+                    {skill.name}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-        {/* Section Experience End */}
-
-        {/* Section Education Start*/}
-        <section id="education" className="py-20">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="flex flex-col md:flex-row justify-between items-start gap-10 md:gap-16 max-w-5xl mx-auto"
-          >
-            <div className="md:w-4/12 text-center md:text-start">
-              <h1 className="uppercase text-base md:text-base font-semibold text-primary">
-                My Journey
-              </h1>
-              <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-                Education
-              </h2>
-              <p className="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
-                Riwayat pendidikan formal dari jenjang sekolah menengah hingga
-                perguruan tinggi
-              </p>
-            </div>
-            <div className="md:w-6/12 w-full">
-              {eduData.map((item, index) => (
-                <div
-                  key={index}
-                  className={`relative pl-8 ${index !== eduData.length - 1 ? "pb-8" : "pb-0"}`}
-                >
-                  {index !== eduData.length - 1 && (
-                    <span className="absolute left-[6px] top-3.5 -bottom-2 w-[2px] bg-slate-200 dark:bg-slate-800" />
-                  )}
-                  <span
-                    className={`absolute left-0 top-[7px] w-3.5 h-3.5 rounded-full border-2 z-10 ${item.isCurrentOrLatest ? "bg-primary border-white dark:border-slate-950 ring-4 ring-primary/20" : "bg-slate-300 dark:bg-slate-700 border-white dark:border-slate-950"}`}
-                  />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-lg font-mono font-semibold text-primary">
-                        {item.period}
-                      </span>
-                      {item.gpa && (
-                        <span className="border border-green-500 dark:border-green-800 rounded-md px-2 py-0.5 text-xs bg-green-200/10 dark:bg-green-400/10 text-green-700 dark:text-green-500">
-                          {item.gpa}
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white">
-                      {item.school}
-                    </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-                      {item.degre}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-        {/* Section Education End*/}
-
-        {/* Section Services Start */}
-        {/* <section id="services" className="py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-              Services & <span className="text-primary">Solutions</span>
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400">
-              The best digital solutions tailored to your needs
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: "ri-palette-line",
-                title: "Graphic Design",
-                desc: "Membantu merancang identitas visual yang kuat, mulai dari logo, poster, hingga materi pemasaran yang selaras dengan karakter brand Anda.",
-              },
-              {
-                icon: "ri-layout-masonry-line",
-                title: "UI/UX Design",
-                desc: "Merancang antarmuka (UI) yang intuitif dan pengalaman pengguna (UX) yang optimal untuk memastikan aplikasi web maupun mobile nyaman digunakan.",
-              },
-              {
-                icon: "ri-code-s-slash-line",
-                title: "Web Development",
-                desc: "Mengembangkan website yang responsif, cepat, dan modern dengan implementasi kode yang bersih serta teknologi terdepan.",
-              },
-            ].map((service, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="glass-card p-8 rounded-2xl hover:border-primary/50 transition-all group"
-              >
-                <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
-                  <i
-                    className={`${service.icon} text-2xl text-primary group-hover:text-white transition-colors`}
-                  ></i>
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-                  {service.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </section> */}
-        {/* Section Services End */}
-
-        {/* Section Projects Start */}
-        <section id="projects" className="py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-              Featured <span className="text-primary">Projects</span>
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400">
-              Selected works and experiences I have crafted
-            </p>
-          </motion.div>
-
-          {projectsData.length > 0 ? (
-            <div className="flex flex-wrap justify-center gap-8">
-              {projectsData.map((project, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.2 }}
-                  className="w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)]"
-                >
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="group relative overflow-hidden rounded-2xl glass-card h-full flex flex-col"
-                  >
-                    <div className="relative h-60 overflow-hidden bg-slate-100 dark:bg-slate-950">
-                      <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
-                        <span className="text-white text-sm font-semibold border border-white/30 px-4 py-2 rounded-xl backdrop-blur-sm transform translate-y-2 group-hover:translate-y-0 transition-transform flex items-center gap-2">
-                          <i className="ri-eye-line"></i> View Project
-                        </span>
-                      </div>
-                      {project.image && (
-                        <img
-                          src={`/images/projects/${project.image}`}
-                          alt={project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                        />
-                      )}
-                    </div>
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                          {project.title}
-                        </h3>
-                        <p className="text-slate-600 dark:text-slate-300 text-sm line-clamp-3 leading-relaxed">
-                          {project.description}
-                        </p>
-                      </div>
-                      <div className="mt-4 flex items-center gap-1 text-primary text-sm font-medium">
-                        <span>View Details</span>
-                        <i className="ri-arrow-right-line group-hover:translate-x-1 transition-transform"></i>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
               ))}
             </div>
           ) : (
-            <p className="text-center text-slate-400">
-              No recent projects yet.
+            <p className="text-sm text-muted dark:text-muted-dark py-6 border-y border-rule dark:border-rule-dark">
+              Daftar keahlian belum tersedia saat ini.
             </p>
           )}
-        </section>
-        {/* Section Projects End */}
+        </motion.section>
 
-        {/* Section Contact Start */}
-        <section id="contact" className="pt-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto glass-card p-8 md:p-12 rounded-2xl"
-          >
-            <h2 className="text-3xl font-bold text-center text-slate-900 dark:text-white mb-8">
-              Get In <span className="text-primary">Touch</span>
+        {/* Experience (Two-column dossier) */}
+        <motion.section
+          {...reveal}
+          id="experience"
+          className="py-16 sm:py-20 lg:py-24 border-b border-rule dark:border-rule-dark"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-24">
+              <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-4">
+                Riwayat Kerja
+              </h2>
+              <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+                Pengalaman kerja dan keterlibatan saya pada proyek nyata.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 border-t border-rule dark:border-rule-dark">
+              {experinceData.length > 0 ? (
+                experinceData.map((experience, index) => (
+                  <article
+                    key={`${experience.company}-${index}`}
+                    className="py-7 sm:py-8 border-b border-rule dark:border-rule-dark hover:border-b-accent/70 dark:hover:border-b-accent-dark/60 transition-colors"
+                  >
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
+                      {experience.isCurrent && (
+                        <span
+                          className="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark flex-shrink-0"
+                          aria-label="Pengalaman saat ini"
+                          title="Saat ini"
+                        />
+                      )}
+                      <span className="font-mono text-sm font-medium text-accent dark:text-accent-dark">
+                        {experience.period}
+                      </span>
+                      <span className="text-xs text-muted dark:text-muted-dark">
+                        {experience.employmentType}
+                      </span>
+                      <span className="text-xs text-muted dark:text-muted-dark">
+                        {experience.location} ({experience.workType})
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink dark:text-ink-dark leading-snug tracking-[-0.015em]">
+                      {experience.role}
+                    </h3>
+                    <p className="text-sm font-medium text-muted dark:text-muted-dark mt-1">
+                      {experience.company}
+                    </p>
+
+                    {experience.description && (
+                      <ul className="mt-4 space-y-2 text-sm sm:text-[15px] text-muted dark:text-muted-dark">
+                        {Array.isArray(experience.description) ? (
+                          experience.description.map((desc, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-accent/80 dark:bg-accent-dark/80 mt-2 flex-shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span className="leading-relaxed">{desc}</span>
+                            </li>
+                          ))
+                        ) : (
+                          <li className="leading-relaxed">
+                            {experience.description}
+                          </li>
+                        )}
+                      </ul>
+                    )}
+
+                    {experience.skills && experience.skills.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 mt-5">
+                        {experience.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-xs px-2.5 py-1 rounded-md bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark text-ink dark:text-ink-dark"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                ))
+              ) : (
+                <p className="py-8 text-sm text-muted dark:text-muted-dark border-b border-rule dark:border-rule-dark">
+                  Riwayat pengalaman belum tersedia saat ini.
+                </p>
+              )}
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Education (Compact warm tonal rows) */}
+        <motion.section
+          {...reveal}
+          id="education"
+          className="py-16 sm:py-20 border-b border-rule dark:border-rule-dark"
+        >
+          <div className="mb-8">
+            <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark">
+              Pendidikan Formal
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {status === "success" && (
-                <div className="p-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-600 dark:text-green-400 text-sm flex items-center gap-3">
-                  <i className="ri-checkbox-circle-line text-2xl flex-shrink-0"></i>
-                  <div>
-                    <p className="font-semibold">Pesan Berhasil Terkirim!</p>
-                    <p className="text-xs opacity-90">
-                      Terima kasih telah menghubungi saya. Pesan Anda telah
-                      berhasil dikirim ke email.
+          </div>
+
+          <div className="space-y-3">
+            {eduData.map((item) => (
+              <div
+                key={item.school}
+                className="p-5 sm:p-6 rounded-xl bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-center"
+              >
+                <div className="md:col-span-3 font-mono text-sm text-accent dark:text-accent-dark">
+                  {item.period}
+                </div>
+                <div className="md:col-span-6">
+                  <h3 className="text-lg font-semibold text-ink dark:text-ink-dark">
+                    {item.school}
+                  </h3>
+                  <p className="text-sm text-muted-surface dark:text-muted-dark mt-0.5">
+                    {item.degre}
+                  </p>
+                </div>
+                <div className="md:col-span-3 md:text-right">
+                  {item.gpa ? (
+                    <span className="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-paper dark:bg-paper-dark text-ink dark:text-ink-dark border border-rule dark:border-rule-dark">
+                      {item.gpa}
+                    </span>
+                  ) : (
+                    <span className="text-xs text-muted-surface dark:text-muted-dark">
+                      Sekolah Menengah
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* Projects (Featured lead + 2-column pair + 3-column trio) */}
+        <motion.section
+          {...reveal}
+          id="projects"
+          className="py-16 sm:py-20 lg:py-24 border-b border-rule dark:border-rule-dark"
+        >
+          <div className="mb-10 max-w-xl">
+            <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-3">
+              Proyek Pilihan
+            </h2>
+            <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
+              Beberapa proyek web, otomasi, dan aplikasi yang pernah saya buat.
+            </p>
+          </div>
+
+          {projectsData.length > 0 ? (
+            <div className="space-y-12">
+              {featuredProject && (
+                <Link
+                  to={`/projects/${featuredProject.slug}`}
+                  className="group grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-7 lg:gap-10 p-4 sm:p-5 rounded-2xl bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark hover:border-accent dark:hover:border-accent-dark hover:-translate-y-1 transition-all duration-300 items-center"
+                >
+                  <div className="md:col-span-6 lg:col-span-7 overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 flex items-center justify-center">
+                    {featuredProject.image ? (
+                      <img
+                        src={`/images/projects/${featuredProject.image}`}
+                        alt={featuredProject.title}
+                        loading="lazy"
+                        className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
+                        Pratinjau tidak tersedia
+                      </div>
+                    )}
+                  </div>
+                  <div className="md:col-span-6 lg:col-span-5 px-1 lg:px-2">
+                    <span className="font-mono text-xs text-accent dark:text-accent-dark block mb-2">
+                      01
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-tight mb-4">
+                      {featuredProject.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-4 mb-5">
+                      {featuredProject.description}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-dark underline underline-offset-4">
+                      Lihat detail
+                    </span>
+                  </div>
+                </Link>
+              )}
+
+              {secondaryProjects.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+                  {secondaryProjects.map((project, index) => (
+                    <Link
+                      key={project.slug}
+                      to={`/projects/${project.slug}`}
+                      className="group flex flex-col h-full p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark hover:border-accent dark:hover:border-accent-dark hover:-translate-y-1 transition-all duration-300"
+                    >
+                      <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 mb-5 flex items-center justify-center">
+                        {project.image ? (
+                          <img
+                            src={`/images/projects/${project.image}`}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
+                            Pratinjau tidak tersedia
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 flex flex-col px-1">
+                        <span className="font-mono text-xs text-accent dark:text-accent-dark mb-1.5">
+                          {String(index + 2).padStart(2, "0")}
+                        </span>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
+                          {project.title}
+                        </h3>
+                        <p className="text-sm text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-3 mb-4 flex-1">
+                          {project.description}
+                        </p>
+                        <span className="text-sm font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark underline underline-offset-4 transition-colors">
+                          Lihat detail
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {archiveProjects.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {archiveProjects.map((project, index) => (
+                    <Link
+                      key={project.slug}
+                      to={`/projects/${project.slug}`}
+                      className="group flex flex-col h-full p-4 rounded-2xl bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark hover:border-accent dark:hover:border-accent-dark hover:-translate-y-1 transition-all duration-300"
+                    >
+                      <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 mb-4 flex items-center justify-center">
+                        {project.image ? (
+                          <img
+                            src={`/images/projects/${project.image}`}
+                            alt={project.title}
+                            loading="lazy"
+                            className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
+                            Pratinjau tidak tersedia
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 flex flex-col px-0.5">
+                        <span className="font-mono text-xs text-accent dark:text-accent-dark mb-1.5">
+                          {String(index + 4).padStart(2, "0")}
+                        </span>
+                        <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
+                          {project.title}
+                        </h3>
+                        <p className="text-sm text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-3 mb-4 flex-1">
+                          {project.description}
+                        </p>
+                        <span className="text-sm font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark underline underline-offset-4 transition-colors">
+                          Lihat detail
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-muted dark:text-muted-dark py-8 border-y border-rule dark:border-rule-dark">
+              Belum ada proyek yang ditampilkan saat ini.
+            </p>
+          )}
+        </motion.section>
+
+        {/* Contact (Editorial split) */}
+        <motion.section
+          {...reveal}
+          id="contact"
+          className="py-16 sm:py-20 lg:py-24"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-14 items-start text-center md:text-start">
+            <div className="md:col-span-5">
+              <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-4">
+                Hubungi Saya
+              </h2>
+              <p className="text-base text-muted dark:text-muted-dark leading-relaxed mb-6">
+                Kirim pesan langsung melalui formulir di samping atau lewat
+                email untuk berdiskusi seputar proyek, teknis, atau kolaborasi.
+              </p>
+              <a
+                href={`mailto:${contactEmail}`}
+                className="inline-flex items-center min-h-[44px] font-mono text-sm text-accent dark:text-accent-dark underline underline-offset-4 hover:text-accent-hover dark:hover:text-accent-dark-hover transition-colors break-all"
+              >
+                {contactEmail}
+              </a>
+            </div>
+
+            <div className="md:col-span-7 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark border-t-2 border-t-accent-fill dark:border-t-accent-fill-dark rounded-2xl p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {status === "success" && (
+                  <div
+                    role="status"
+                    className="p-4 rounded-lg bg-[#ECFDF3] dark:bg-[#14261B] border border-[#BBF7D0] dark:border-[#1E462D] text-[#166534] dark:text-[#86EFAC] text-sm"
+                  >
+                    <p className="font-semibold">Pesan berhasil terkirim.</p>
+                    <p className="mt-0.5 text-xs">
+                      Terima kasih telah menghubungi saya. Pesan Anda sudah
+                      diteruskan ke email.
                     </p>
                   </div>
-                </div>
-              )}
+                )}
 
-              {status === "error" && (
-                <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-sm flex items-center gap-3">
-                  <i className="ri-error-warning-line text-2xl flex-shrink-0"></i>
-                  <div>
-                    <p className="font-semibold">Gagal Mengirim Pesan</p>
-                    <p className="text-xs opacity-90">{errorMessage}</p>
+                {status === "error" && (
+                  <div
+                    role="alert"
+                    className="p-4 rounded-lg bg-[#FEF2F2] dark:bg-[#2C1414] border border-[#FECACA] dark:border-[#5B2121] text-[#991B1B] dark:text-[#FCA5A5] text-sm"
+                  >
+                    <p className="font-semibold">Gagal mengirim pesan</p>
+                    <p className="mt-0.5 text-xs">{errorMessage}</p>
                   </div>
-                </div>
-              )}
+                )}
 
-              <div>
-                <label className="block text-slate-700 dark:text-slate-200 mb-2 text-sm font-medium">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary transition-colors"
-                  placeholder="Enter your name"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-700 dark:text-slate-200 mb-2 text-sm font-medium">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary transition-colors"
-                  placeholder="email@example.com"
-                />
-              </div>
-              <div>
-                <label className="block text-slate-700 dark:text-slate-200 mb-2 text-sm font-medium">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-primary transition-colors h-32 resize-none"
-                  placeholder="Write your message here..."
-                ></textarea>
-              </div>
-
-              {/* Honeypot Field (Tersembunyi dari manusia untuk menjebak bot spam) */}
-              <input
-                type="text"
-                name="_honey"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-                style={{ display: "none" }}
-                tabIndex={-1}
-                autoComplete="off"
-              />
-
-              {/* Cloudflare Turnstile */}
-              {turnstileSiteKey && (
-                <div className="flex justify-center my-2">
-                  <Turnstile
-                    ref={turnstileRef}
-                    siteKey={turnstileSiteKey}
-                    onSuccess={(token) => setTurnstileToken(token)}
-                    onExpire={() => setTurnstileToken("")}
-                    onError={() => setTurnstileToken("")}
-                    options={{
-                      theme: "auto",
-                      appearance: "interaction-only",
-                    }}
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
+                  >
+                    Nama
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    autoComplete="name"
+                    className="w-full min-h-[44px] bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm transition-colors"
+                    placeholder="Nama lengkap Anda"
                   />
                 </div>
-              )}
 
-              <button
-                type="submit"
-                disabled={
-                  status === "loading" ||
-                  (Boolean(turnstileSiteKey) && !turnstileToken)
-                }
-                className="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {status === "loading" ? (
-                  <>
-                    <i className="ri-loader-4-line animate-spin text-xl"></i>
-                    <span>Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <i className="ri-send-plane-fill"></i>
-                  </>
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    autoComplete="email"
+                    className="w-full min-h-[44px] bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm transition-colors"
+                    placeholder="email@example.com"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
+                  >
+                    Pesan
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={5}
+                    className="w-full bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm resize-y transition-colors"
+                    placeholder="Tuliskan pesan Anda di sini..."
+                  ></textarea>
+                </div>
+
+                {/* Honeypot Field (hidden from humans to trap spam bots) */}
+                <input
+                  type="text"
+                  name="_honey"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  style={{ display: "none" }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+
+                {/* Cloudflare Turnstile */}
+                {turnstileSiteKey && (
+                  <div className="flex justify-start py-1">
+                    <Turnstile
+                      ref={turnstileRef}
+                      siteKey={turnstileSiteKey}
+                      onSuccess={(token) => setTurnstileToken(token)}
+                      onExpire={() => setTurnstileToken("")}
+                      onError={() => setTurnstileToken("")}
+                      options={{
+                        theme: "auto",
+                        appearance: "interaction-only",
+                      }}
+                    />
+                  </div>
                 )}
-              </button>
-            </form>
-          </motion.div>
-        </section>
-        {/* Section Contact End */}
+
+                <button
+                  type="submit"
+                  disabled={
+                    status === "loading" ||
+                    (Boolean(turnstileSiteKey) && !turnstileToken)
+                  }
+                  className="w-full sm:w-auto min-h-[46px] px-7 bg-accent-fill dark:bg-accent-fill-dark text-white font-semibold text-sm rounded-lg hover:bg-accent-fill-hover dark:hover:bg-accent-fill-dark-hover hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:hover:translate-y-0 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+                >
+                  {status === "loading" ? (
+                    <>
+                      <i
+                        className="ri-loader-4-line animate-spin text-base"
+                        aria-hidden="true"
+                      ></i>
+                      <span>Mengirim...</span>
+                    </>
+                  ) : (
+                    <span>Kirim Pesan</span>
+                  )}
+                </button>
+              </form>
+            </div>
+          </div>
+        </motion.section>
       </div>
     </main>
   );

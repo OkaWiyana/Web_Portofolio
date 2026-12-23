@@ -1,42 +1,45 @@
-/* @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"); */
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  body {
-    /* Default (Light Mode) */
-    @apply bg-white text-slate-900 font-sans antialiased transition-colors duration-300;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
-  /* Dark Mode Override */
+  body {
+    @apply bg-paper text-ink font-sans antialiased transition-colors duration-200 overflow-x-hidden;
+  }
+
   .dark body {
-    @apply bg-slate-950 text-slate-100;
+    @apply bg-paper-dark text-ink-dark;
+  }
+
+  /* High-contrast visible cobalt focus indicator for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  .dark a:focus-visible,
+  .dark button:focus-visible,
+  .dark input:focus-visible,
+  .dark textarea:focus-visible {
+    outline-color: #60a5fa;
   }
 }
 
 @layer utilities {
-  .glass {
-    /* Navbar translucent surface */
-    @apply bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm;
+  .nav-surface {
+    @apply bg-paper/95 backdrop-blur-sm border-b border-rule;
   }
 
-  .dark .glass {
-    @apply bg-slate-900/80 backdrop-blur-md border-slate-800 shadow-none;
-  }
-
-  .glass-card {
-    /* Crisp solid surface for cards */
-    @apply bg-white border border-slate-200/90 shadow-sm transition-all duration-300 hover:shadow-md hover:border-primary/40;
-  }
-
-  .dark .glass-card {
-    @apply bg-slate-900/90 border-slate-800 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5;
-  }
-
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  .dark .nav-surface {
+    @apply bg-paper-dark/95 backdrop-blur-sm border-b border-rule-dark;
   }
 }
 
@@ -46,9 +49,9 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-slate-900;
+  @apply bg-paper dark:bg-paper-dark;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/50 rounded-full hover:bg-primary/80 transition-colors;
+  @apply bg-rule dark:bg-rule-dark rounded-full hover:bg-accent-fill dark:hover:bg-accent-fill-dark transition-colors;
 }

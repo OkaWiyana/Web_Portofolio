@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,11 +34,20 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   const navLinks = [
     { name: "Home", href: "/#home" },
@@ -50,84 +59,80 @@ const Navbar = () => {
   ];
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 inset-x-0 mx-auto w-full z-50 transition-all duration-300 ${
+    <nav
+      aria-label="Primary"
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         isScrolled
-          ? "glass shadow-lg py-4 mt-2 max-w-7xl mx-auto rounded-3xl"
-          : "bg-transparent py-6"
+          ? "nav-surface"
+          : "bg-paper/90 dark:bg-paper-dark/90 border-b border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="text-2xl font-bold">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex justify-between items-center gap-4">
+        <a
+          href="/#home"
+          className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors min-h-[44px] inline-flex items-center"
+        >
           Oka Wiyana
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-8">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-slate-900 dark:text-white/80 hover:text-primary transition-colors text-sm font-medium relative group"
+              className="px-3 min-h-[44px] inline-flex items-center text-sm font-medium text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors relative group"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+              <span className="absolute bottom-2 left-3 right-3 h-px bg-accent dark:bg-accent-dark scale-x-0 origin-left transition-transform duration-200 group-hover:scale-x-100" />
             </a>
           ))}
 
-          {/* Theme Toggle Button */}
           <button
+            type="button"
             onClick={toggleTheme}
-            className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-primary dark:hover:text-primary transition-colors"
-            aria-label="Toggle Theme"
+            className="ml-3 w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
           >
             {theme === "dark" ? (
-              <i className="ri-sun-line text-amber-400 text-lg"></i>
+              <i className="ri-sun-line text-lg" aria-hidden="true"></i>
             ) : (
-              <i className="ri-moon-line text-primary text-lg"></i>
+              <i className="ri-moon-line text-lg" aria-hidden="true"></i>
             )}
           </button>
         </div>
 
-        {/* Mobile Hamburger & Theme Toggle */}
-        <div className="lg:hidden flex items-center space-x-3">
+        {/* Mobile Controls */}
+        <div className="lg:hidden flex items-center gap-2">
           <button
+            type="button"
             onClick={toggleTheme}
-            className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-primary transition-colors"
-            aria-label="Toggle Theme"
+            className="w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
           >
             {theme === "dark" ? (
-              <i className="ri-sun-line text-amber-400 text-lg"></i>
+              <i className="ri-sun-line text-lg" aria-hidden="true"></i>
             ) : (
-              <i className="ri-moon-line text-primary text-lg"></i>
+              <i className="ri-moon-line text-lg" aria-hidden="true"></i>
             )}
           </button>
 
           <button
-            aria-label="Open Menu"
-            className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-900 dark:text-white focus:outline-none"
+            type="button"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            className="h-11 px-3 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark inline-flex items-center gap-2 text-sm font-medium text-ink dark:text-ink-dark transition-colors"
             onClick={() => setIsOpen(!isOpen)}
           >
-            <div className="w-6 h-6 flex flex-col justify-between">
-              <span
-                className={`block w-full h-0.5 bg-current transition-all duration-300 ${
-                  isOpen ? "rotate-45 translate-y-2.5" : ""
-                }`}
-              ></span>
-              <span
-                className={`block w-full h-0.5 bg-current transition-all duration-300 ${
-                  isOpen ? "opacity-0" : ""
-                }`}
-              ></span>
-              <span
-                className={`block w-full h-0.5 bg-current transition-all duration-300 ${
-                  isOpen ? "-rotate-45 -translate-y-2.5" : ""
-                }`}
-              ></span>
-            </div>
+            {/* <span>{isOpen ? "Close" : "Menu"}</span> */}
+            <i
+              className={`text-lg ${isOpen ? "ri-close-line" : "ri-menu-line"}`}
+              aria-hidden="true"
+            ></i>
           </button>
         </div>
       </div>
@@ -139,24 +144,25 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden glass border-t border-gray-200 dark:border-white/10"
+            transition={{ duration: 0.2 }}
+            className="lg:hidden overflow-hidden bg-paper dark:bg-paper-dark border-b border-rule dark:border-rule-dark"
           >
-            <div className="flex flex-col items-center py-6 space-y-4">
+            <div className="px-5 sm:px-8 py-3 flex flex-col divide-y divide-rule dark:divide-rule-dark">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-slate-900 dark:text-white/80 hover:text-primary text-lg font-medium"
+                  className="min-h-[48px] flex items-center justify-between text-base font-medium text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
-                  {link.name}
+                  <span>{link.name}</span>
                 </a>
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 };
 

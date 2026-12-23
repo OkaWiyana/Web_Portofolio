@@ -5,35 +5,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#3b82f6", // Blue-500 (Brighter blue)
-        secondary: "#0ea5e9", // Sky-500 (Cyan-ish blue)
-        dark: "#0f172a", // Slate-900
-        "dark-light": "#1e293b", // Slate-800
+        paper: "#F8FAFC",
+        surface: "#FFFFFF",
+        ink: "#0F172A",
+        muted: "#475569",
+        "muted-surface": "#334155",
+        rule: "#E2E8F0",
+        "control-border": "#64748B",
+        accent: "#1D4ED8",
+        "accent-hover": "#1E40AF",
+        "accent-fill": "#1D4ED8",
+        "accent-fill-hover": "#1E40AF",
+        "paper-dark": "#0B0D12",
+        "surface-dark": "#13161E",
+        "ink-dark": "#F1F5F9",
+        "muted-dark": "#94A3B8",
+        "rule-dark": "#242936",
+        "control-border-dark": "#64748B",
+        "accent-dark": "#60A5FA",
+        "accent-dark-hover": "#93C5FD",
+        "accent-fill-dark": "#2563EB",
+        "accent-fill-dark-hover": "#1D4ED8",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-      },
-      animation: {
-        blob: "blob 7s infinite",
-      },
-      keyframes: {
-        blob: {
-          "0%": {
-            transform: "translate(0px, 0px) scale(1)",
-          },
-          "33%": {
-            transform: "translate(30px, -50px) scale(1.1)",
-          },
-          "66%": {
-            transform: "translate(-20px, 20px) scale(0.9)",
-          },
-          "100%": {
-            transform: "translate(0px, 0px) scale(1)",
-          },
-        },
+        display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
     },
   },

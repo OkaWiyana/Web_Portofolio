@@ -29,3 +29,5 @@ anti-slop/*
 lighthouse*.json
 
 AGENTS.md
+.vercel
+.env*

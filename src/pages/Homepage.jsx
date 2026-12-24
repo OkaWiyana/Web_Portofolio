@@ -104,32 +104,32 @@ const Homepage = () => {
     setStatus("loading");
     setErrorMessage("");
 
-    try {
-      const targetEmail =
-        import.meta.env.VITE_CONTACT_EMAIL ||
-        homeData.email ||
-        "gungwiyana@gmail.com";
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${targetEmail}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            _honey: honeypot,
-            _subject: `Pesan Baru dari Portfolio: ${formData.name}`,
-            _template: "table",
-          }),
-        },
-      );
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    const targetEmail =
+      import.meta.env.VITE_CONTACT_EMAIL ||
+      homeData.email ||
+      "gungwiyana@gmail.com";
 
-      const result = await response.json();
-      if (response.ok && result.success !== "false") {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _honey: honeypot,
+          turnstileToken,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success) {
         setStatus("success");
         setFormData({ name: "", email: "", message: "" });
         setTurnstileToken("");
@@ -137,13 +137,21 @@ const Homepage = () => {
       } else {
         setStatus("error");
         setErrorMessage(
-          result.message || "Gagal mengirim pesan. Silakan coba lagi.",
+          result.error || "Gagal mengirim pesan. Silakan coba lagi.",
         );
       }
     } catch (err) {
       console.error("Error submitting contact form:", err);
       setStatus("error");
-      setErrorMessage("Terjadi kesalahan koneksi. Silakan coba lagi nanti.");
+      if (err.name === "AbortError") {
+        setErrorMessage(
+          `Server tidak merespons. Silakan coba lagi atau kirim langsung ke ${targetEmail}.`,
+        );
+      } else {
+        setErrorMessage("Terjadi kesalahan koneksi. Silakan coba lagi nanti.");
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -815,7 +823,7 @@ const Homepage = () => {
                       onError={() => setTurnstileToken("")}
                       options={{
                         theme: "auto",
-                        appearance: "interaction-only",
+                        appearance: "always",
                       }}
                     />
                   </div>

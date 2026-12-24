@@ -250,7 +250,7 @@ const ProjectDetail = () => {
                       <div className="min-w-0">
                         <p className="font-semibold text-sm">Unduh Aplikasi</p>
                         <p className="text-xs opacity-85 truncate">
-                          Versi siap pakai (.exe)
+                          {project.downloadLabel || "Versi siap pakai (.exe)"}
                         </p>
                       </div>
                     </div>

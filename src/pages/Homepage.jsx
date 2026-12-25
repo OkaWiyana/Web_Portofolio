@@ -6,6 +6,7 @@ import { Turnstile } from "@marsidev/react-turnstile";
 
 // CMS Data Imports
 import homeData from "../content/home/index.json";
+import LanyardCard from "../components/LanyardCard";
 
 const experinceModules = import.meta.glob("../content/experience/*.json", {
   eager: true,
@@ -180,7 +181,7 @@ const Homepage = () => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="md:col-span-7"
+              className="md:col-span-7 relative z-20"
             >
               <h1 className="font-display text-[clamp(2.65rem,5.8vw,4.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-ink dark:text-ink-dark mb-5">
                 I Gusti Lanang
@@ -239,24 +240,7 @@ const Homepage = () => {
               }}
               className="md:col-span-5 flex justify-center md:justify-end"
             >
-              {homeData.heroImage && (
-                <div className="relative w-full max-w-[340px] sm:max-w-[360px] md:max-w-[320px] lg:max-w-[400px] aspect-[5/6] pt-5 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark rounded-2xl overflow-hidden">
-                  {/* Static subtle studio tone directly behind portrait */}
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent dark:from-black/35 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <img
-                    src={`/images/hero/${homeData.heroImage}`}
-                    alt="I Gusti Lanang Oka Wiyana"
-                    fetchPriority="high"
-                    width="400"
-                    height="480"
-                    style={{ objectPosition: "49% top" }}
-                    className="relative z-10 w-full h-full object-cover"
-                  />
-                </div>
-              )}
+              {homeData.heroImage && <LanyardCard />}
             </motion.div>
           </div>
         </section>

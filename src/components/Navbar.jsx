@@ -64,7 +64,7 @@ const Navbar = () => {
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         isScrolled
           ? "nav-surface"
-          : "bg-paper/90 dark:bg-paper-dark/90 border-b border-transparent"
+          : "bg-paper dark:bg-paper-dark border-b border-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex justify-between items-center gap-4">
@@ -91,7 +91,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="ml-3 w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
+            className="ml-3 w-11 h-11 rounded-full border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }

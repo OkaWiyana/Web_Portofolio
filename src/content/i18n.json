@@ -1,0 +1,226 @@
+{
+  "id": {
+    "nav": {
+      "home": "Beranda",
+      "about": "Tentang",
+      "skills": "Keahlian",
+      "experience": "Pengalaman",
+      "projects": "Proyek",
+      "contact": "Kontak",
+      "menu": "Menu",
+      "close": "Tutup",
+      "openMenu": "Buka menu",
+      "closeMenu": "Tutup menu",
+      "toLight": "Ganti ke mode terang",
+      "toDark": "Ganti ke mode gelap",
+      "switchLang": "Ganti bahasa ke Inggris"
+    },
+    "hero": {
+      "downloadCv": "Unduh CV",
+      "viewProjects": "Lihat Proyek",
+      "lanyardHint": "Tarik & ayunkan kartu",
+      "lanyardAria": "Kartu identitas {name}. Seret atau tekan Enter untuk mengayunkan."
+    },
+    "about": {
+      "title": "Tentang Saya",
+      "bio": "Saya merupakan lulusan Sarjana Terapan Teknologi Rekayasa Perangkat Lunak dari Politeknik Negeri Bali yang memiliki antusiasme tinggi terhadap perkembangan dunia teknologi dan AI. Sebagai seseorang yang menyukai eksplorasi digital, saya senang merancang antarmuka yang intuitif sekaligus membangun sistem yang fungsional dan optimal. Di luar dunia koding, saya menyalurkan kreativitas melalui hobi fotografi dan menjaga keseimbangan energi dengan rutin berlari. Bagi saya, ketelitian di jalur lari dan ketajaman lensa kamera membantu saya melihat detail-detail kecil yang juga penting dalam menciptakan solusi digital yang berdampak.",
+      "photoAlt": "Foto Oka Wiyana"
+    },
+    "skills": {
+      "title": "Teknologi & Tools",
+      "subtitle": "Bahasa, framework, dan tools yang biasa saya pakai.",
+      "empty": "Daftar keahlian belum tersedia saat ini."
+    },
+    "experience": {
+      "title": "Riwayat Kerja",
+      "subtitle": "Pengalaman kerja dan keterlibatan saya pada proyek nyata.",
+      "current": "Pengalaman saat ini",
+      "currentTitle": "Saat ini",
+      "empty": "Riwayat pengalaman belum tersedia saat ini."
+    },
+    "education": {
+      "title": "Pendidikan Formal",
+      "highSchoolLabel": "Sekolah Menengah",
+      "gpaPrefix": "IPK",
+      "pnbDegree": "D4 - Teknologi Rekayasa Perangkat Lunak (S.Tr.Kom.)",
+      "smaMajor": "MIPA (Matematika dan IPA)"
+    },
+    "projects": {
+      "title": "Proyek Pilihan",
+      "subtitle": "Beberapa proyek web, otomasi, dan aplikasi yang pernah saya buat.",
+      "noPreview": "Pratinjau tidak tersedia",
+      "viewDetail": "Lihat detail",
+      "empty": "Belum ada proyek yang ditampilkan saat ini."
+    },
+    "contact": {
+      "title": "Hubungi Saya",
+      "subtitle": "Kirim pesan langsung melalui formulir di samping atau lewat email untuk berdiskusi seputar proyek, teknis, atau kolaborasi.",
+      "name": "Nama",
+      "namePlaceholder": "Nama lengkap Anda",
+      "email": "Email",
+      "emailPlaceholder": "email@example.com",
+      "message": "Pesan",
+      "messagePlaceholder": "Tuliskan pesan Anda di sini...",
+      "send": "Kirim Pesan",
+      "sending": "Mengirim...",
+      "successTitle": "Pesan berhasil terkirim.",
+      "successBody": "Terima kasih telah menghubungi saya. Pesan Anda sudah diteruskan ke email.",
+      "errorTitle": "Gagal mengirim pesan",
+      "errorRequired": "Mohon lengkapi semua kolom inputan.",
+      "errorTurnstile": "Harap selesaikan verifikasi keamanan terlebih dahulu.",
+      "errorFallback": "Gagal mengirim pesan. Silakan coba lagi.",
+      "errorTimeout": "Server tidak merespons. Silakan coba lagi atau kirim langsung ke {email}.",
+      "errorConnection": "Terjadi kesalahan koneksi. Silakan coba lagi nanti."
+    },
+    "detail": {
+      "notFoundTitle": "Proyek tidak ditemukan",
+      "notFoundBody": "Tidak ada proyek dengan alamat",
+      "backToProjects": "Kembali ke Proyek",
+      "backToList": "Kembali ke daftar proyek",
+      "breadcrumbHome": "Beranda",
+      "breadcrumbProjects": "Proyek",
+      "noPreview": "Pratinjau proyek belum tersedia",
+      "about": "Tentang Proyek",
+      "problem": "Latar Belakang",
+      "features": "Fitur & Cara Kerja",
+      "impact": "Dampak & Skala Uji Coba",
+      "gallery": "Tampilan & Screenshot",
+      "galleryHint": "Klik gambar untuk melihat ukuran penuh.",
+      "galleryOpen": "Buka gambar {index} dari {total}",
+      "galleryClose": "Tutup pratinjau",
+      "galleryPrev": "Gambar sebelumnya",
+      "galleryNext": "Gambar berikutnya",
+      "tech": "Teknologi",
+      "links": "Akses & Tautan",
+      "viewGithub": "Lihat di GitHub",
+      "githubSub": "Repositori kode sumber",
+      "privateRepo": "Repositori Privat",
+      "privateRepoSub": "Kode sumber tidak dipublikasikan",
+      "downloadApp": "Unduh Aplikasi",
+      "downloadDefaultSub": "Versi siap pakai (.exe)",
+      "openDemo": "Buka Demo",
+      "openDemoSub": "Kunjungi aplikasi web",
+      "otherProjects": "Proyek Lainnya",
+      "viewAll": "Lihat Semua Proyek",
+      "noImg": "No img"
+    },
+    "maintenance": {
+      "notice": "Pemberitahuan Pemeliharaan",
+      "title": "Sedang dalam pembaruan",
+      "defaultMessage": "Website sedang dalam pembaruan untuk meningkatkan performa, menambahkan dokumentasi proyek, dan merapikan tampilan.",
+      "sendEmail": "Kirim Email"
+    }
+  },
+  "en": {
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "skills": "Skills",
+      "experience": "Experience",
+      "projects": "Projects",
+      "contact": "Contact",
+      "menu": "Menu",
+      "close": "Close",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "toLight": "Switch to light mode",
+      "toDark": "Switch to dark mode",
+      "switchLang": "Switch language to Indonesian"
+    },
+    "hero": {
+      "downloadCv": "Download CV",
+      "viewProjects": "View Projects",
+      "lanyardHint": "Drag & swing card",
+      "lanyardAria": "ID card for {name}. Drag or press Enter to swing."
+    },
+    "about": {
+      "title": "About Me",
+      "bio": "I am a Software Engineering Technology (Applied Bachelor) graduate from Politeknik Negeri Bali with a strong interest in web development and AI. I enjoy designing clear, practical interfaces and building reliable systems behind them. Outside coding, I spend time on photography and running. The attention to detail I practice with a camera and on a run carries straight into how I build software.",
+      "photoAlt": "Photo of Oka Wiyana"
+    },
+    "skills": {
+      "title": "Tech & Tools",
+      "subtitle": "Languages, frameworks, and tools I work with regularly.",
+      "empty": "Skills list is not available yet."
+    },
+    "experience": {
+      "title": "Experience",
+      "subtitle": "Work history and contributions on real-world projects.",
+      "current": "Current role",
+      "currentTitle": "Current",
+      "empty": "Experience entries are not available yet."
+    },
+    "education": {
+      "title": "Education",
+      "highSchoolLabel": "High School",
+      "gpaPrefix": "GPA",
+      "pnbDegree": "B.A.Sc. - Software Engineering Technology (S.Tr.Kom.)",
+      "smaMajor": "Natural Sciences (Mathematics & Science)"
+    },
+    "projects": {
+      "title": "Selected Projects",
+      "subtitle": "Web apps, automation tools, and software I have built.",
+      "noPreview": "Preview unavailable",
+      "viewDetail": "View details",
+      "empty": "No projects are listed yet."
+    },
+    "contact": {
+      "title": "Get in Touch",
+      "subtitle": "Send a message through the form or email me directly to discuss projects, engineering work, or collaboration.",
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email",
+      "emailPlaceholder": "email@example.com",
+      "message": "Message",
+      "messagePlaceholder": "Write your message here...",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "successTitle": "Message sent.",
+      "successBody": "Thanks for reaching out. Your message has been forwarded to my email.",
+      "errorTitle": "Failed to send message",
+      "errorRequired": "Please complete all fields.",
+      "errorTurnstile": "Please complete the security check first.",
+      "errorFallback": "Failed to send message. Please try again.",
+      "errorTimeout": "The server did not respond. Please try again or email {email} directly.",
+      "errorConnection": "A connection error occurred. Please try again later."
+    },
+    "detail": {
+      "notFoundTitle": "Project not found",
+      "notFoundBody": "No project exists with slug",
+      "backToProjects": "Back to Projects",
+      "backToList": "Back to project list",
+      "breadcrumbHome": "Home",
+      "breadcrumbProjects": "Projects",
+      "noPreview": "Project preview unavailable",
+      "about": "About the Project",
+      "problem": "Background",
+      "features": "Features & How It Works",
+      "impact": "Impact & Scope",
+      "gallery": "Screenshots & Views",
+      "galleryHint": "Click an image to view it full size.",
+      "galleryOpen": "Open image {index} of {total}",
+      "galleryClose": "Close preview",
+      "galleryPrev": "Previous image",
+      "galleryNext": "Next image",
+      "tech": "Technologies",
+      "links": "Access & Links",
+      "viewGithub": "View on GitHub",
+      "githubSub": "Source code repository",
+      "privateRepo": "Private Repository",
+      "privateRepoSub": "Source code is not public",
+      "downloadApp": "Download App",
+      "downloadDefaultSub": "Ready-to-use build (.exe)",
+      "openDemo": "Open Live Demo",
+      "openDemoSub": "Visit the web app",
+      "otherProjects": "Other Projects",
+      "viewAll": "View All Projects",
+      "noImg": "No img"
+    },
+    "maintenance": {
+      "notice": "Maintenance Notice",
+      "title": "Currently updating",
+      "defaultMessage": "The website is being updated to improve performance, add project documentation, and refine the layout.",
+      "sendEmail": "Send Email"
+    }
+  }
+}

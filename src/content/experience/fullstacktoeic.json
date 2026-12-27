@@ -1,16 +1,26 @@
 {
   "order": 4,
-  "role": "Fullstack Developer TOEIC Prep Simulation PNB",
+  "role": {
+    "id": "Fullstack Developer TOEIC Prep Simulation PNB",
+    "en": "Fullstack Developer (TOEIC Prep Simulation PNB)"
+  },
   "company": "Politeknik Negeri Bali",
   "employmentType": "Part-time",
   "period": "Mar 2024 - Jul 2024",
   "location": "Badung, Bali",
   "workType": "Hybrid",
-  "description": [
-    "Menganalisis kebutuhan dan merancang UI/UX website simulasi TOEIC Politeknik Negeri Bali menggunakan Figma",
-    "Mengembangkan sistem web secara menyeluruh (frontend & backend) menggunakan Laravel, PHP, JavaScript, dan Tailwind CSS",
-    "Mengubah desain UI/UX menjadi kode web fungsional yang berfokus pada kenyamanan pengguna"
-  ],
+  "description": {
+    "id": [
+      "Menganalisis kebutuhan dan merancang UI/UX website simulasi TOEIC Politeknik Negeri Bali menggunakan Figma",
+      "Mengembangkan sistem web secara menyeluruh (frontend & backend) menggunakan Laravel, PHP, JavaScript, dan Tailwind CSS",
+      "Mengubah desain UI/UX menjadi kode web fungsional yang berfokus pada kenyamanan pengguna"
+    ],
+    "en": [
+      "Gathered requirements and designed the UI/UX for Politeknik Negeri Bali's TOEIC simulation site in Figma",
+      "Developed the full-stack web system (frontend and backend) with Laravel, PHP, JavaScript, and Tailwind CSS",
+      "Translated UI/UX prototypes into a working web interface focused on usability"
+    ]
+  },
   "skills": ["Laravel", "Tailwind", "PHP", "MySQL", "Figma"],
   "isCurrent": false
 }

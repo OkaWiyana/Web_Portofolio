@@ -1,16 +1,29 @@
 {
   "order": 2,
-  "role": "Web Developer & UI/UX Designer",
+  "role": {
+    "id": "Web Developer & UI/UX Designer",
+    "en": "Web Developer & UI/UX Designer"
+  },
   "company": "Infinite Learning",
-  "employmentType": "Study Independent",
+  "employmentType": {
+    "id": "Studi Independen",
+    "en": "Independent Study"
+  },
   "period": "Sep 2024 - Des 2024",
   "location": "Batam, Riau",
   "workType": "Online",
-  "description": [
-    "Mengembangkan website full-stack Agrofy (pemberdayaan limbah pertanian) sebagai bagian dari program Studi Independen (MSIB) Kampus Merdeka",
-    "Melakukan riset kebutuhan sistem dan merancang prototipe UI/UX menggunakan Figma",
-    "Membangun antarmuka responsif dan API yang aman untuk fitur forum, manajemen limbah, serta pelacakan produk dengan React, Express, dan Tailwind CSS"
-  ],
+  "description": {
+    "id": [
+      "Mengembangkan website full-stack Agrofy (pemberdayaan limbah pertanian) sebagai bagian dari program Studi Independen (MSIB) Kampus Merdeka",
+      "Melakukan riset kebutuhan sistem dan merancang prototipe UI/UX menggunakan Figma",
+      "Membangun antarmuka responsif dan API yang aman untuk fitur forum, manajemen limbah, serta pelacakan produk dengan React, Express, dan Tailwind CSS"
+    ],
+    "en": [
+      "Built the full-stack Agrofy web platform (agricultural waste utilization) under the MSIB Kampus Merdeka independent study program",
+      "Conducted requirements research and designed UI/UX prototypes in Figma",
+      "Developed responsive interfaces and APIs for forums, waste management, and product tracking with React, Express, and Tailwind CSS"
+    ]
+  },
   "skills": ["React", "Express JS", "Tailwind", "Javascript", "Postman"],
   "isCurrent": false
 }

@@ -1,16 +1,26 @@
 {
   "order": 3,
-  "role": "FrontEnd & UI/UX Designer SINA",
+  "role": {
+    "id": "FrontEnd & UI/UX Designer SINA",
+    "en": "Frontend & UI/UX Designer (SINA)"
+  },
   "company": "Politeknik Negeri Bali",
   "employmentType": "Part-time",
   "period": "Sep 2024 - Des 2024",
   "location": "Badung, Bali",
   "workType": "Hybrid",
-  "description": [
-    "Menganalisis kebutuhan dan merancang prototipe UI/UX website SINA (sistem manajemen data sekolah) di Figma",
-    "Mengembangkan frontend aplikasi web yang tangguh menggunakan React.js dan Tailwind CSS (DaisyUI)",
-    "Mengintegrasikan API backend ke frontend agar sistem dapat digunakan dengan lancar"
-  ],
+  "description": {
+    "id": [
+      "Menganalisis kebutuhan dan merancang prototipe UI/UX website SINA (sistem manajemen data sekolah) di Figma",
+      "Mengembangkan frontend aplikasi web yang tangguh menggunakan React.js dan Tailwind CSS (DaisyUI)",
+      "Mengintegrasikan API backend ke frontend agar sistem dapat digunakan dengan lancar"
+    ],
+    "en": [
+      "Analyzed requirements and designed UI/UX prototypes for SINA (a school data management web system) in Figma",
+      "Built the web application frontend with React.js and Tailwind CSS (DaisyUI)",
+      "Integrated backend APIs into the frontend for day-to-day school data workflows"
+    ]
+  },
   "skills": ["React", "Tailwind", "Javascript", "Postman"],
   "isCurrent": false
 }

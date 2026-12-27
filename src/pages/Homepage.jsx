@@ -7,6 +7,7 @@ import { Turnstile } from "@marsidev/react-turnstile";
 // CMS Data Imports
 import homeData from "../content/home/index.json";
 import LanyardCard from "../components/LanyardCard";
+import { useLanguage } from "../context/LanguageContext";
 
 const experinceModules = import.meta.glob("../content/experience/*.json", {
   eager: true,
@@ -37,8 +38,12 @@ const reveal = {
   transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
 };
 
+const resolveProjectImage = (src) =>
+  /^https?:\/\//.test(src) ? src : `/images/projects/${src}`;
+
 const Homepage = () => {
   const { hash } = useLocation();
+  const { t, pick } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -64,14 +69,14 @@ const Homepage = () => {
     {
       period: "2022 - 2026",
       school: "Politeknik Negeri Bali",
-      degre: "D4 - Teknologi Rekayasa Perangkat Lunak (S.Tr.Kom.)",
-      gpa: "IPK 3.97 / 4.00",
+      degre: t("education.pnbDegree"),
+      gpa: `${t("education.gpaPrefix")} 3.97 / 4.00`,
       isCurrentOrLatest: true,
     },
     {
       period: "2019 - 2022",
       school: "SMA Negeri 1 Selat",
-      degre: "MIPA (Matematika dan IPA)",
+      degre: t("education.smaMajor"),
       gpa: null,
       isCurrentOrLatest: false,
     },
@@ -92,13 +97,13 @@ const Homepage = () => {
 
     if (!formData.name || !formData.email || !formData.message) {
       setStatus("error");
-      setErrorMessage("Mohon lengkapi semua kolom inputan.");
+      setErrorMessage(t("contact.errorRequired"));
       return;
     }
 
     if (turnstileSiteKey && !turnstileToken) {
       setStatus("error");
-      setErrorMessage("Harap selesaikan verifikasi keamanan terlebih dahulu.");
+      setErrorMessage(t("contact.errorTurnstile"));
       return;
     }
 
@@ -137,19 +142,15 @@ const Homepage = () => {
         turnstileRef.current?.reset();
       } else {
         setStatus("error");
-        setErrorMessage(
-          result.error || "Gagal mengirim pesan. Silakan coba lagi.",
-        );
+        setErrorMessage(result.error || t("contact.errorFallback"));
       }
     } catch (err) {
       console.error("Error submitting contact form:", err);
       setStatus("error");
       if (err.name === "AbortError") {
-        setErrorMessage(
-          `Server tidak merespons. Silakan coba lagi atau kirim langsung ke ${targetEmail}.`,
-        );
+        setErrorMessage(t("contact.errorTimeout", { email: targetEmail }));
       } else {
-        setErrorMessage("Terjadi kesalahan koneksi. Silakan coba lagi nanti.");
+        setErrorMessage(t("contact.errorConnection"));
       }
     } finally {
       clearTimeout(timeoutId);
@@ -206,8 +207,7 @@ const Homepage = () => {
               </p>
 
               <p className="text-base sm:text-lg text-muted dark:text-muted-dark max-w-xl leading-relaxed mb-9">
-                {homeData.heroText ||
-                  "Bridging technology, design, and visual arts to create impactful digital products"}
+                {pick(homeData.heroText)}
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 justify-center md:justify-start">
@@ -215,7 +215,7 @@ const Homepage = () => {
                   href="https://drive.usercontent.google.com/download?id=1hHgx6PtQHHck3NFzWYPdFCd0HEjp8dUp"
                   className="min-h-[46px] inline-flex items-center gap-2 px-6 rounded-lg bg-accent-fill dark:bg-accent-fill-dark text-white font-semibold text-sm hover:bg-accent-fill-hover dark:hover:bg-accent-fill-dark-hover hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  <span>Unduh CV</span>
+                  <span>{t("hero.downloadCv")}</span>
                   <i
                     className="ri-download-2-line text-base"
                     aria-hidden="true"
@@ -225,7 +225,7 @@ const Homepage = () => {
                   href="#projects"
                   className="min-h-[46px] inline-flex items-center px-6 rounded-lg border border-control-border dark:border-control-border-dark text-ink dark:text-ink-dark font-medium text-sm hover:border-accent dark:hover:border-accent-dark hover:bg-surface dark:hover:bg-surface-dark hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  Lihat Proyek
+                  {t("hero.viewProjects")}
                 </a>
               </div>
             </motion.div>
@@ -254,20 +254,10 @@ const Homepage = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-14 items-center">
             <div className="md:col-span-7 order-1 md:order-2">
               <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-6">
-                Tentang Saya
+                {t("about.title")}
               </h2>
               <p className="text-muted dark:text-muted-dark text-base sm:text-lg leading-[1.72] max-w-2xl mb-8">
-                Saya merupakan lulusan Sarjana Terapan Teknologi Rekayasa
-                Perangkat Lunak dari Politeknik Negeri Bali yang memiliki
-                antusiasme tinggi terhadap perkembangan dunia teknologi dan AI.
-                Sebagai seseorang yang menyukai eksplorasi digital, saya senang
-                merancang antarmuka yang intuitif sekaligus membangun sistem
-                yang fungsional dan optimal. Di luar dunia koding, saya
-                menyalurkan kreativitas melalui hobi fotografi dan menjaga
-                keseimbangan energi dengan rutin berlari. Bagi saya, ketelitian
-                di jalur lari dan ketajaman lensa kamera membantu saya melihat
-                detail-detail kecil yang juga penting dalam menciptakan solusi
-                digital yang berdampak.
+                {t("about.bio")}
               </p>
 
               <div className="flex flex-wrap gap-2.5">
@@ -324,7 +314,7 @@ const Homepage = () => {
                   />
                   <img
                     src={`/images/hero/${homeData.aboutImage}`}
-                    alt="Foto Oka Wiyana"
+                    alt={t("about.photoAlt")}
                     loading="lazy"
                     width="390"
                     height="468"
@@ -337,7 +327,7 @@ const Homepage = () => {
           </div>
         </motion.section>
 
-        {/* Skills (Spaced warm tonal tiles) */}
+        {/* Skills */}
         <motion.section
           {...reveal}
           id="skills"
@@ -345,10 +335,10 @@ const Homepage = () => {
         >
           <div className="mb-10 max-w-xl">
             <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-3">
-              Teknologi & Tools
+              {t("skills.title")}
             </h2>
             <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
-              Bahasa, framework, dan tools yang biasa saya gunakan.
+              {t("skills.subtitle")}
             </p>
           </div>
 
@@ -394,12 +384,12 @@ const Homepage = () => {
             </div>
           ) : (
             <p className="text-sm text-muted dark:text-muted-dark py-6 border-y border-rule dark:border-rule-dark">
-              Daftar keahlian belum tersedia saat ini.
+              {t("skills.empty")}
             </p>
           )}
         </motion.section>
 
-        {/* Experience (Two-column dossier) */}
+        {/* Experience */}
         <motion.section
           {...reveal}
           id="experience"
@@ -408,90 +398,91 @@ const Homepage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-24">
               <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-4">
-                Riwayat Kerja
+                {t("experience.title")}
               </h2>
               <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
-                Pengalaman kerja dan keterlibatan saya pada proyek nyata.
+                {t("experience.subtitle")}
               </p>
             </div>
 
             <div className="lg:col-span-8 border-t border-rule dark:border-rule-dark">
               {experinceData.length > 0 ? (
-                experinceData.map((experience, index) => (
-                  <article
-                    key={`${experience.company}-${index}`}
-                    className="py-7 sm:py-8 border-b border-rule dark:border-rule-dark hover:border-b-accent/70 dark:hover:border-b-accent-dark/60 transition-colors"
-                  >
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
-                      {experience.isCurrent && (
-                        <span
-                          className="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark flex-shrink-0"
-                          aria-label="Pengalaman saat ini"
-                          title="Saat ini"
-                        />
-                      )}
-                      <span className="font-mono text-sm font-medium text-accent dark:text-accent-dark">
-                        {experience.period}
-                      </span>
-                      <span className="text-xs text-muted dark:text-muted-dark">
-                        {experience.employmentType}
-                      </span>
-                      <span className="text-xs text-muted dark:text-muted-dark">
-                        {experience.location} ({experience.workType})
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink dark:text-ink-dark leading-snug tracking-[-0.015em]">
-                      {experience.role}
-                    </h3>
-                    <p className="text-sm font-medium text-muted dark:text-muted-dark mt-1">
-                      {experience.company}
-                    </p>
-
-                    {experience.description && (
-                      <ul className="mt-4 space-y-2 text-sm sm:text-[15px] text-muted dark:text-muted-dark">
-                        {Array.isArray(experience.description) ? (
-                          experience.description.map((desc, i) => (
-                            <li key={i} className="flex items-start gap-3">
-                              <span
-                                className="w-1.5 h-1.5 rounded-full bg-accent/80 dark:bg-accent-dark/80 mt-2 flex-shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span className="leading-relaxed">{desc}</span>
-                            </li>
-                          ))
-                        ) : (
-                          <li className="leading-relaxed">
-                            {experience.description}
-                          </li>
-                        )}
-                      </ul>
-                    )}
-
-                    {experience.skills && experience.skills.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-2 mt-5">
-                        {experience.skills.map((skill) => (
+                experinceData.map((experience, index) => {
+                  const desc = pick(experience.description);
+                  return (
+                    <article
+                      key={`${experience.company}-${index}`}
+                      className="py-7 sm:py-8 border-b border-rule dark:border-rule-dark hover:border-b-accent/70 dark:hover:border-b-accent-dark/60 transition-colors"
+                    >
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
+                        {experience.isCurrent && (
                           <span
-                            key={skill}
-                            className="text-xs px-2.5 py-1 rounded-md bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark text-ink dark:text-ink-dark"
-                          >
-                            {skill}
-                          </span>
-                        ))}
+                            className="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark flex-shrink-0"
+                            aria-label={t("experience.current")}
+                            title={t("experience.currentTitle")}
+                          />
+                        )}
+                        <span className="font-mono text-sm font-medium text-accent dark:text-accent-dark">
+                          {experience.period}
+                        </span>
+                        <span className="text-xs text-muted dark:text-muted-dark">
+                          {pick(experience.employmentType)}
+                        </span>
+                        <span className="text-xs text-muted dark:text-muted-dark">
+                          {experience.location} ({experience.workType})
+                        </span>
                       </div>
-                    )}
-                  </article>
-                ))
+
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink dark:text-ink-dark leading-snug tracking-[-0.015em]">
+                        {pick(experience.role)}
+                      </h3>
+                      <p className="text-sm font-medium text-muted dark:text-muted-dark mt-1">
+                        {experience.company}
+                      </p>
+
+                      {desc && (
+                        <ul className="mt-4 space-y-2 text-sm sm:text-[15px] text-muted dark:text-muted-dark">
+                          {Array.isArray(desc) ? (
+                            desc.map((item, i) => (
+                              <li key={i} className="flex items-start gap-3">
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full bg-accent/80 dark:bg-accent-dark/80 mt-2 flex-shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span className="leading-relaxed">{item}</span>
+                              </li>
+                            ))
+                          ) : (
+                            <li className="leading-relaxed">{desc}</li>
+                          )}
+                        </ul>
+                      )}
+
+                      {experience.skills && experience.skills.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-2 mt-5">
+                          {experience.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="text-xs px-2.5 py-1 rounded-md bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark text-ink dark:text-ink-dark"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })
               ) : (
                 <p className="py-8 text-sm text-muted dark:text-muted-dark border-b border-rule dark:border-rule-dark">
-                  Riwayat pengalaman belum tersedia saat ini.
+                  {t("experience.empty")}
                 </p>
               )}
             </div>
           </div>
         </motion.section>
 
-        {/* Education (Compact warm tonal rows) */}
+        {/* Education */}
         <motion.section
           {...reveal}
           id="education"
@@ -499,7 +490,7 @@ const Homepage = () => {
         >
           <div className="mb-8">
             <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark">
-              Pendidikan Formal
+              {t("education.title")}
             </h2>
           </div>
 
@@ -527,7 +518,7 @@ const Homepage = () => {
                     </span>
                   ) : (
                     <span className="text-xs text-muted-surface dark:text-muted-dark">
-                      Sekolah Menengah
+                      {t("education.highSchoolLabel")}
                     </span>
                   )}
                 </div>
@@ -536,7 +527,7 @@ const Homepage = () => {
           </div>
         </motion.section>
 
-        {/* Projects (Featured lead + 2-column pair + 3-column trio) */}
+        {/* Projects */}
         <motion.section
           {...reveal}
           id="projects"
@@ -544,10 +535,10 @@ const Homepage = () => {
         >
           <div className="mb-10 max-w-xl">
             <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-3">
-              Proyek Pilihan
+              {t("projects.title")}
             </h2>
             <p className="text-sm sm:text-base text-muted dark:text-muted-dark leading-relaxed">
-              Beberapa proyek web, otomasi, dan aplikasi yang pernah saya buat.
+              {t("projects.subtitle")}
             </p>
           </div>
 
@@ -561,14 +552,14 @@ const Homepage = () => {
                   <div className="md:col-span-6 lg:col-span-7 overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 flex items-center justify-center">
                     {featuredProject.image ? (
                       <img
-                        src={`/images/projects/${featuredProject.image}`}
-                        alt={featuredProject.title}
+                        src={resolveProjectImage(featuredProject.image)}
+                        alt={pick(featuredProject.title)}
                         loading="lazy"
                         className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
-                        Pratinjau tidak tersedia
+                        {t("projects.noPreview")}
                       </div>
                     )}
                   </div>
@@ -577,13 +568,13 @@ const Homepage = () => {
                       01
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-tight mb-4">
-                      {featuredProject.title}
+                      {pick(featuredProject.title)}
                     </h3>
                     <p className="text-sm sm:text-base text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-4 mb-5">
-                      {featuredProject.description}
+                      {pick(featuredProject.description)}
                     </p>
                     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-dark underline underline-offset-4">
-                      Lihat detail
+                      {t("projects.viewDetail")}
                     </span>
                   </div>
                 </Link>
@@ -600,14 +591,14 @@ const Homepage = () => {
                       <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 mb-5 flex items-center justify-center">
                         {project.image ? (
                           <img
-                            src={`/images/projects/${project.image}`}
-                            alt={project.title}
+                            src={resolveProjectImage(project.image)}
+                            alt={pick(project.title)}
                             loading="lazy"
                             className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
-                            Pratinjau tidak tersedia
+                            {t("projects.noPreview")}
                           </div>
                         )}
                       </div>
@@ -616,13 +607,13 @@ const Homepage = () => {
                           {String(index + 2).padStart(2, "0")}
                         </span>
                         <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
-                          {project.title}
+                          {pick(project.title)}
                         </h3>
                         <p className="text-sm text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-3 mb-4 flex-1">
-                          {project.description}
+                          {pick(project.description)}
                         </p>
                         <span className="text-sm font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark underline underline-offset-4 transition-colors">
-                          Lihat detail
+                          {t("projects.viewDetail")}
                         </span>
                       </div>
                     </Link>
@@ -641,14 +632,14 @@ const Homepage = () => {
                       <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 mb-4 flex items-center justify-center">
                         {project.image ? (
                           <img
-                            src={`/images/projects/${project.image}`}
-                            alt={project.title}
+                            src={resolveProjectImage(project.image)}
+                            alt={pick(project.title)}
                             loading="lazy"
                             className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-muted dark:text-muted-dark text-sm">
-                            Pratinjau tidak tersedia
+                            {t("projects.noPreview")}
                           </div>
                         )}
                       </div>
@@ -657,13 +648,13 @@ const Homepage = () => {
                           {String(index + 4).padStart(2, "0")}
                         </span>
                         <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
-                          {project.title}
+                          {pick(project.title)}
                         </h3>
                         <p className="text-sm text-muted-surface dark:text-muted-dark leading-relaxed line-clamp-3 mb-4 flex-1">
-                          {project.description}
+                          {pick(project.description)}
                         </p>
                         <span className="text-sm font-medium text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark underline underline-offset-4 transition-colors">
-                          Lihat detail
+                          {t("projects.viewDetail")}
                         </span>
                       </div>
                     </Link>
@@ -673,12 +664,12 @@ const Homepage = () => {
             </div>
           ) : (
             <p className="text-sm text-muted dark:text-muted-dark py-8 border-y border-rule dark:border-rule-dark">
-              Belum ada proyek yang ditampilkan saat ini.
+              {t("projects.empty")}
             </p>
           )}
         </motion.section>
 
-        {/* Contact (Editorial split) */}
+        {/* Contact */}
         <motion.section
           {...reveal}
           id="contact"
@@ -687,11 +678,10 @@ const Homepage = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-14 items-start text-center md:text-start">
             <div className="md:col-span-5">
               <h2 className="font-display text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-ink dark:text-ink-dark mb-4">
-                Hubungi Saya
+                {t("contact.title")}
               </h2>
               <p className="text-base text-muted dark:text-muted-dark leading-relaxed mb-6">
-                Kirim pesan langsung melalui formulir di samping atau lewat
-                email untuk berdiskusi seputar proyek, teknis, atau kolaborasi.
+                {t("contact.subtitle")}
               </p>
               <a
                 href={`mailto:${contactEmail}`}
@@ -701,18 +691,15 @@ const Homepage = () => {
               </a>
             </div>
 
-            <div className="md:col-span-7 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark border-t-2 border-t-accent-fill dark:border-t-accent-fill-dark rounded-2xl p-6 sm:p-8">
+            <div className="md:col-span-7 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark border-t-2 border-t-accent-fill dark:border-t-accent-fill-dark rounded-2xl p-6 sm:p-8 text-left">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {status === "success" && (
                   <div
                     role="status"
                     className="p-4 rounded-lg bg-[#ECFDF3] dark:bg-[#14261B] border border-[#BBF7D0] dark:border-[#1E462D] text-[#166534] dark:text-[#86EFAC] text-sm"
                   >
-                    <p className="font-semibold">Pesan berhasil terkirim.</p>
-                    <p className="mt-0.5 text-xs">
-                      Terima kasih telah menghubungi saya. Pesan Anda sudah
-                      diteruskan ke email.
-                    </p>
+                    <p className="font-semibold">{t("contact.successTitle")}</p>
+                    <p className="mt-0.5 text-xs">{t("contact.successBody")}</p>
                   </div>
                 )}
 
@@ -721,7 +708,7 @@ const Homepage = () => {
                     role="alert"
                     className="p-4 rounded-lg bg-[#FEF2F2] dark:bg-[#2C1414] border border-[#FECACA] dark:border-[#5B2121] text-[#991B1B] dark:text-[#FCA5A5] text-sm"
                   >
-                    <p className="font-semibold">Gagal mengirim pesan</p>
+                    <p className="font-semibold">{t("contact.errorTitle")}</p>
                     <p className="mt-0.5 text-xs">{errorMessage}</p>
                   </div>
                 )}
@@ -731,7 +718,7 @@ const Homepage = () => {
                     htmlFor="contact-name"
                     className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
                   >
-                    Nama
+                    {t("contact.name")}
                   </label>
                   <input
                     id="contact-name"
@@ -742,7 +729,7 @@ const Homepage = () => {
                     required
                     autoComplete="name"
                     className="w-full min-h-[44px] bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm transition-colors"
-                    placeholder="Nama lengkap Anda"
+                    placeholder={t("contact.namePlaceholder")}
                   />
                 </div>
 
@@ -751,7 +738,7 @@ const Homepage = () => {
                     htmlFor="contact-email"
                     className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
                   >
-                    Email
+                    {t("contact.email")}
                   </label>
                   <input
                     id="contact-email"
@@ -762,7 +749,7 @@ const Homepage = () => {
                     required
                     autoComplete="email"
                     className="w-full min-h-[44px] bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm transition-colors"
-                    placeholder="email@example.com"
+                    placeholder={t("contact.emailPlaceholder")}
                   />
                 </div>
 
@@ -771,7 +758,7 @@ const Homepage = () => {
                     htmlFor="contact-message"
                     className="block text-ink dark:text-ink-dark mb-1.5 text-sm font-medium"
                   >
-                    Pesan
+                    {t("contact.message")}
                   </label>
                   <textarea
                     id="contact-message"
@@ -781,7 +768,7 @@ const Homepage = () => {
                     required
                     rows={5}
                     className="w-full bg-paper dark:bg-paper-dark border border-control-border dark:border-control-border-dark rounded-lg px-3.5 py-2.5 text-ink dark:text-ink-dark placeholder:text-muted/70 dark:placeholder:text-muted-dark/70 text-sm resize-y transition-colors"
-                    placeholder="Tuliskan pesan Anda di sini..."
+                    placeholder={t("contact.messagePlaceholder")}
                   ></textarea>
                 </div>
 
@@ -827,10 +814,10 @@ const Homepage = () => {
                         className="ri-loader-4-line animate-spin text-base"
                         aria-hidden="true"
                       ></i>
-                      <span>Mengirim...</span>
+                      <span>{t("contact.sending")}</span>
                     </>
                   ) : (
-                    <span>Kirim Pesan</span>
+                    <span>{t("contact.send")}</span>
                   )}
                 </button>
               </form>

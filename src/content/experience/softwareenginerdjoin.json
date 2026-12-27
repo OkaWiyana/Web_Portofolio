@@ -1,17 +1,31 @@
 {
   "order": 1,
-  "role": "Software Engineer Intern",
+  "role": {
+    "id": "Software Engineer Intern",
+    "en": "Software Engineer Intern"
+  },
   "company": "PT Solusi Anak Sakti (DJOIN)",
-  "employmentType": "Intern",
+  "employmentType": {
+    "id": "Magang",
+    "en": "Intern"
+  },
   "period": "Aug 2025 - Feb 2026",
   "location": "Denpasar, Bali",
   "workType": "On-site",
-  "description": [
-    "Mengembangkan AI customer service yang terintegrasi dengan Telegram dan web chat menggunakan n8n",
-    "Membangun UI/UX microsite fintech menggunakan React dan Tailwind CSS, serta mengoptimalkan arsitektur kodenya (refactoring)",
-    "Mengimplementasikan autentikasi (Google OAuth) dan integrasi payment gateway (Xendit)",
-    "Melakukan automated testing menyeluruh (login, analisis kredit, dsb.) menggunakan Playwright"
-  ],
+  "description": {
+    "id": [
+      "Mengembangkan AI customer service yang terintegrasi dengan Telegram dan web chat menggunakan n8n",
+      "Membangun UI/UX microsite fintech menggunakan React dan Tailwind CSS, serta mengoptimalkan arsitektur kodenya (refactoring)",
+      "Mengimplementasikan autentikasi (Google OAuth) dan integrasi payment gateway (Xendit)",
+      "Melakukan automated testing menyeluruh (login, analisis kredit, dsb.) menggunakan Playwright"
+    ],
+    "en": [
+      "Built an AI customer service workflow integrated with Telegram and web chat using n8n",
+      "Developed the UI/UX for a fintech microsite with React and Tailwind CSS, including code refactoring",
+      "Implemented Google OAuth authentication and Xendit payment gateway integration",
+      "Wrote end-to-end automated tests (login, credit analysis, and core flows) using Playwright"
+    ]
+  },
   "skills": ["React", "Tailwind", "Playwright", "Typescript"],
   "isCurrent": true
 }

@@ -1,17 +1,39 @@
 {
   "slug": "bali-job-finder",
-  "title": "Bali Job Finder (E-Recruitment Portal)",
-  "description": "Platform web pencarian kerja dan rekrutmen terpadu berbasis kawasan Bali yang menghubungkan pencari kerja lokal dengan perusahaan terverifikasi, dilengkapi sistem pelacakan lamaran (ATS), filter geolokasi kabupaten/kota, serta generator CV digital otomatis.",
-  "problem": "Pencarian lowongan kerja di kawasan Bali sering kali tersebar di berbagai kanal media sosial informal dan grup pesan instan tanpa standar informasi yang jelas, rentan terhadap penipuan (scam), serta menyulitkan pelamar dalam memantau status lamarannya. Di sisi pelaku usaha dan industri pariwisata/kreatif di Bali, menyaring ratusan pesan lamaran masuk secara manual melalui email atau WhatsApp memakan waktu dan menyulitkan pengorganisasian berkas kandidat.",
-  "features": [
-    "Multi-Filter Job Discovery: Fitur pencarian lowongan kerja dengan filter spesifik berdasarkan kategori industri, lokasi kabupaten/kota di Bali (Denpasar, Badung, Gianyar, dll.), tipe pekerjaan (Full-time, Part-time, Magang), dan batas waktu pendaftaran.",
-    "Applicant Tracking System (ATS Dashboard): Dashboard interaktif bagi perusahaan untuk meninjau berkas lamaran masuk, melihat profil kandidat, dan memperbarui status tahapan seleksi secara transparan (Menunggu, Review, Diterima, Ditolak).",
-    "Automated CV & Resume Builder (DOMPDF): Fitur pembuatan Curriculum Vitae (CV) digital terstandar yang di-generate otomatis dari data profil, pendidikan, dan pengalaman kerja pelamar ke format PDF siap unduh.",
-    "Verified Company System: Mekanisme kurasi dan verifikasi legalitas profil perusahaan oleh Administrator sebelum dapat mempublikasikan lowongan guna meminimalisir risiko penipuan lowongan kerja fiktif.",
-    "Dual-Role Portal (Jobseeker & Employer): Hak akses khusus dengan antarmuka yang disesuaikan; Pelamar dapat melacak riwayat lamaran dan menyimpan lowongan favorit, sementara Perusahaan dapat mengelola lowongan aktif dan database pelamar.",
-    "Direct Online Application: Kemudahan mengajukan lamaran kerja secara instan dengan satu klik menggunakan CV tersimpan atau berkas pendukung baru tanpa perlu membuka aplikasi email terpisah."
-  ],
-  "impact": "Memusatkan ekosistem rekrutmen kerja lokal di Bali, menghubungkan pencari kerja dengan puluhan perusahaan kredibel terverifikasi, memangkas proses screening lamaran kerja manual, serta memberikan kepastian transparansi status seleksi bagi para talenta kerja.",
+  "title": {
+    "id": "Bali Job Finder (E-Recruitment Portal)",
+    "en": "Bali Job Finder (E-Recruitment Portal)"
+  },
+  "description": {
+    "id": "Platform web pencarian kerja dan rekrutmen terpadu berbasis kawasan Bali yang menghubungkan pencari kerja lokal dengan perusahaan terverifikasi, dilengkapi sistem pelacakan lamaran (ATS), filter geolokasi kabupaten/kota, serta generator CV digital otomatis.",
+    "en": "A Bali-focused job search and recruitment web platform connecting local job seekers with verified companies, featuring an applicant tracking system (ATS), regency/city filters, and an automated digital CV generator."
+  },
+  "problem": {
+    "id": "Pencarian lowongan kerja di kawasan Bali sering kali tersebar di berbagai kanal media sosial informal dan grup pesan instan tanpa standar informasi yang jelas, rentan terhadap penipuan (scam), serta menyulitkan pelamar dalam memantau status lamarannya. Di sisi pelaku usaha dan industri pariwisata/kreatif di Bali, menyaring ratusan pesan lamaran masuk secara manual melalui email atau WhatsApp memakan waktu dan menyulitkan pengorganisasian berkas kandidat.",
+    "en": "Job listings in Bali are often scattered across informal social media channels and chat groups without consistent details, making scams harder to avoid and application tracking difficult. For local businesses, sorting hundreds of applications manually through email or WhatsApp takes time and makes organizing candidate files messy."
+  },
+  "features": {
+    "id": [
+      "Multi-Filter Job Discovery: Fitur pencarian lowongan kerja dengan filter spesifik berdasarkan kategori industri, lokasi kabupaten/kota di Bali (Denpasar, Badung, Gianyar, dll.), tipe pekerjaan (Full-time, Part-time, Magang), dan batas waktu pendaftaran.",
+      "Applicant Tracking System (ATS Dashboard): Dashboard interaktif bagi perusahaan untuk meninjau berkas lamaran masuk, melihat profil kandidat, dan memperbarui status tahapan seleksi secara transparan (Menunggu, Review, Diterima, Ditolak).",
+      "Automated CV & Resume Builder (DOMPDF): Fitur pembuatan Curriculum Vitae (CV) digital terstandar yang di-generate otomatis dari data profil, pendidikan, dan pengalaman kerja pelamar ke format PDF siap unduh.",
+      "Verified Company System: Mekanisme kurasi dan verifikasi legalitas profil perusahaan oleh Administrator sebelum dapat mempublikasikan lowongan guna meminimalisir risiko penipuan lowongan kerja fiktif.",
+      "Dual-Role Portal (Jobseeker & Employer): Hak akses khusus dengan antarmuka yang disesuaikan; Pelamar dapat melacak riwayat lamaran dan menyimpan lowongan favorit, sementara Perusahaan dapat mengelola lowongan aktif dan database pelamar.",
+      "Direct Online Application: Kemudahan mengajukan lamaran kerja secara instan dengan satu klik menggunakan CV tersimpan atau berkas pendukung baru tanpa perlu membuka aplikasi email terpisah."
+    ],
+    "en": [
+      "Multi-Filter Job Discovery: Search openings filtered by industry, Bali regency/city (Denpasar, Badung, Gianyar, and more), job type (Full-time, Part-time, Internship), and application deadline.",
+      "Applicant Tracking System (ATS Dashboard): Dashboard for companies to review incoming applications, inspect candidate profiles, and update selection stages transparently (Pending, Review, Accepted, Rejected).",
+      "Automated CV & Resume Builder (DOMPDF): Generates a standardized downloadable PDF resume automatically from the applicant's profile, education, and work history.",
+      "Verified Company System: Administrators verify company profiles before listings can be published, reducing the risk of fake job posts.",
+      "Dual-Role Portal (Jobseeker & Employer): Role-specific views allowing applicants to track applications and save jobs, while employers manage active postings and applicants.",
+      "Direct Online Application: Apply in one click using a saved CV or newly uploaded supporting documents without switching to email."
+    ]
+  },
+  "impact": {
+    "id": "Memusatkan ekosistem rekrutmen kerja lokal di Bali, menghubungkan pencari kerja dengan puluhan perusahaan kredibel terverifikasi, memangkas proses screening lamaran kerja manual, serta memberikan kepastian transparansi status seleksi bagi para talenta kerja.",
+    "en": "Centralizes local hiring in Bali, connects candidates with verified companies, reduces manual screening work, and gives applicants clear visibility into their application status."
+  },
   "image": "bali-job-finder.webp",
   "tech": [
     "CodeIgniter 3",

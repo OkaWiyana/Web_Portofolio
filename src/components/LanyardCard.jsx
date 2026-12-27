@@ -6,11 +6,13 @@ import {
   useTransform,
 } from "framer-motion";
 import homeData from "../content/home/index.json";
+import { useLanguage } from "../context/LanguageContext";
 
 const STRAP_CENTER_X = 200;
 const STRAP_END_Y = 220; // Top edge of the ID card inside SVG coords (top shifted by -220px).
 
 const LanyardCard = () => {
+  const { t } = useLanguage();
   const image = homeData.heroImage;
   const name = "Oka Wiyana";
   const role = homeData.roles?.[0] || "Software Engineer";
@@ -131,7 +133,7 @@ const LanyardCard = () => {
       <motion.div
         tabIndex={0}
         role="button"
-        aria-label={`Kartu identitas ${name}. Seret atau tekan Enter untuk mengayunkan.`}
+        aria-label={t("hero.lanyardAria", { name })}
         onKeyDown={handleKeyboardSwing}
         drag
         dragElastic={{ top: 0.06, left: 0.5, right: 0.5, bottom: 0.45 }}
@@ -192,7 +194,7 @@ const LanyardCard = () => {
       </motion.div>
 
       <p className="mt-7 text-[11px] font-mono text-muted dark:text-muted-dark">
-        Tarik &amp; ayunkan kartu
+        {t("hero.lanyardHint")}
       </p>
     </div>
   );

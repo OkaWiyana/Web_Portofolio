@@ -4,31 +4,10 @@ import { TypeAnimation } from "react-type-animation";
 import { Link, useLocation } from "react-router-dom";
 import { Turnstile } from "@marsidev/react-turnstile";
 
-// CMS Data Imports
-import homeData from "../content/home/index.json";
+// CMS Data Hook (reads Sanity CDN when configured, falls back cleanly to local JSON)
 import LanyardCard from "../components/LanyardCard";
 import { useLanguage } from "../context/LanguageContext";
-
-const experinceModules = import.meta.glob("../content/experience/*.json", {
-  eager: true,
-});
-
-const experinceData = Object.values(experinceModules)
-  .map((mod) => mod.default || mod)
-  .sort((a, b) => a.order - b.order);
-
-// Import all project and skill JSONs
-const projectModules = import.meta.glob("../content/projects/*.json", {
-  eager: true,
-});
-const projectsData = Object.values(projectModules).map(
-  (mod) => mod.default || mod,
-);
-
-const skillModules = import.meta.glob("../content/skills/*.json", {
-  eager: true,
-});
-const skillsData = Object.values(skillModules).map((mod) => mod.default || mod);
+import { resolveImage, usePortfolioData } from "../lib/sanity";
 
 const reveal = {
   // Keep opacity at 1 so sections jumped past via #anchor links never stay hidden.
@@ -38,12 +17,15 @@ const reveal = {
   transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
 };
 
-const resolveProjectImage = (src) =>
-  /^https?:\/\//.test(src) ? src : `/images/projects/${src}`;
-
 const Homepage = () => {
   const { hash } = useLocation();
   const { t, pick } = useLanguage();
+  const {
+    home: homeData,
+    experience: experinceData,
+    projects: projectsData,
+    skills: skillsData,
+  } = usePortfolioData();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -313,7 +295,7 @@ const Homepage = () => {
                     aria-hidden="true"
                   />
                   <img
-                    src={`/images/hero/${homeData.aboutImage}`}
+                    src={resolveImage(homeData.aboutImage, "hero", 760)}
                     alt={t("about.photoAlt")}
                     loading="lazy"
                     width="390"
@@ -352,13 +334,13 @@ const Homepage = () => {
                   {skill.iconLight ? (
                     <>
                       <img
-                        src={`/images/skills/${skill.iconLight}`}
+                        src={resolveImage(skill.iconLight, "skills", 96)}
                         alt=""
                         aria-hidden="true"
                         className="w-7 h-7 flex-shrink-0 dark:hidden"
                       />
                       <img
-                        src={`/images/skills/${skill.icon}`}
+                        src={resolveImage(skill.icon, "skills", 96)}
                         alt=""
                         aria-hidden="true"
                         className="w-7 h-7 flex-shrink-0 hidden dark:block"
@@ -366,10 +348,11 @@ const Homepage = () => {
                     </>
                   ) : (
                     <img
-                      src={`/images/skills/${skill.icon}`}
+                      src={resolveImage(skill.icon, "skills", 96)}
                       alt=""
                       aria-hidden="true"
                       className={`w-7 h-7 flex-shrink-0 ${
+                        skill.name?.toLowerCase().includes("next") ||
                         skill.icon?.toLowerCase().includes("nextjs")
                           ? "dark:invert"
                           : ""
@@ -552,7 +535,7 @@ const Homepage = () => {
                   <div className="md:col-span-6 lg:col-span-7 overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 flex items-center justify-center">
                     {featuredProject.image ? (
                       <img
-                        src={resolveProjectImage(featuredProject.image)}
+                        src={resolveImage(featuredProject.image, "projects", 1200)}
                         alt={pick(featuredProject.title)}
                         loading="lazy"
                         className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
@@ -591,7 +574,7 @@ const Homepage = () => {
                       <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 sm:p-3 mb-5 flex items-center justify-center">
                         {project.image ? (
                           <img
-                            src={resolveProjectImage(project.image)}
+                            src={resolveImage(project.image, "projects", 900)}
                             alt={pick(project.title)}
                             loading="lazy"
                             className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
@@ -632,7 +615,7 @@ const Homepage = () => {
                       <div className="overflow-hidden rounded-xl border border-rule dark:border-rule-dark bg-paper dark:bg-paper-dark aspect-[16/10] p-2 mb-4 flex items-center justify-center">
                         {project.image ? (
                           <img
-                            src={resolveProjectImage(project.image)}
+                            src={resolveImage(project.image, "projects", 900)}
                             alt={pick(project.title)}
                             loading="lazy"
                             className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"

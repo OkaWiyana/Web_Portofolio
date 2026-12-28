@@ -2,24 +2,48 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
-
-// Import all project JSONs
-const projectModules = import.meta.glob("../content/projects/*.json", {
-  eager: true,
-});
-const allProjects = Object.values(projectModules).map(
-  (mod) => mod.default || mod,
-);
-
-const resolveProjectImage = (src) =>
-  /^https?:\/\//.test(src) ? src : `/images/projects/${src}`;
+import { resolveImage, usePortfolioData } from "../lib/sanity";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
   const { t, pick } = useLanguage();
+  const { projects: allProjects } = usePortfolioData();
+  const [selected, setSelected] = useState(null);
   const [lightbox, setLightbox] = useState(null);
   const project = allProjects.find((p) => p.slug === slug);
-  const gallery = Array.isArray(project?.gallery) ? project.gallery : [];
+  const rawGallery = Array.isArray(project?.gallery) ? project.gallery : [];
+  const title = project ? pick(project.title) : "";
+
+  // Combine cover image and gallery screenshots into one unified carousel list.
+  const slides = project
+    ? [
+        ...(project.image
+          ? [{ _key: "cover", src: project.image, caption: null }]
+          : []),
+        ...rawGallery.map((item, i) =>
+          typeof item === "string"
+            ? { _key: `g-${i}`, src: item, caption: null }
+            : {
+                _key: item._key || `g-${i}`,
+                src: item.src,
+                caption: item.caption,
+              },
+        ),
+      ].filter((item) => item.src)
+    : [];
+
+  const selectedIndex =
+    selected?.slug === slug && selected.index < slides.length
+      ? selected.index
+      : 0;
+  const setSelectedIndex = (next) => {
+    setSelected((prev) => {
+      const cur = prev?.slug === slug ? prev.index : 0;
+      const idx = typeof next === "function" ? next(cur) : next;
+      return { slug, index: idx };
+    });
+  };
+
   const activeIndex = lightbox?.slug === slug ? lightbox.index : null;
   const setActiveIndex = (value) => {
     setLightbox((prev) => {
@@ -28,7 +52,6 @@ const ProjectDetail = () => {
       return next === null ? null : { slug, index: next };
     });
   };
-  const title = project ? pick(project.title) : "";
 
   // Scroll to top on mount and set dynamic SEO page title
   useEffect(() => {
@@ -46,25 +69,25 @@ const ProjectDetail = () => {
 
   // Keyboard navigation for gallery lightbox
   useEffect(() => {
-    if (activeIndex === null || gallery.length === 0) return;
+    if (activeIndex === null || slides.length === 0) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setLightbox(null);
       if (e.key === "ArrowRight") {
         setLightbox((prev) => ({
           slug,
-          index: ((prev?.index ?? 0) + 1) % gallery.length,
+          index: ((prev?.index ?? 0) + 1) % slides.length,
         }));
       }
       if (e.key === "ArrowLeft") {
         setLightbox((prev) => ({
           slug,
-          index: ((prev?.index ?? 0) - 1 + gallery.length) % gallery.length,
+          index: ((prev?.index ?? 0) - 1 + slides.length) % slides.length,
         }));
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex, gallery.length, slug]);
+  }, [activeIndex, slides.length, slug]);
 
   if (!project) {
     return (
@@ -96,7 +119,9 @@ const ProjectDetail = () => {
 
   const hasGithub = project.github && project.github !== "#";
   const features = pick(project.features);
-  const activeItem = activeIndex !== null ? gallery[activeIndex] : null;
+  const currentSlide = slides[selectedIndex] || null;
+  const currentCaption = currentSlide?.caption ? pick(currentSlide.caption) : "";
+  const activeItem = activeIndex !== null ? slides[activeIndex] : null;
 
   return (
     <main className="bg-paper dark:bg-paper-dark pt-24 pb-16 sm:pt-28 sm:pb-24">
@@ -136,17 +161,121 @@ const ProjectDetail = () => {
           </h1>
         </header>
 
-        {/* Lead Project Image */}
-        <div className="mb-12 overflow-hidden rounded-2xl border border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark p-3 sm:p-5 max-h-[560px] w-full flex items-center justify-center">
-          {project.image ? (
-            <img
-              src={resolveProjectImage(project.image)}
-              alt={title}
-              className="w-full max-h-[520px] object-contain rounded-xl"
-            />
-          ) : (
-            <div className="w-full h-64 flex items-center justify-center text-muted dark:text-muted-dark text-sm">
-              {t("detail.noPreview")}
+        {/* Lead Project Image + Frameless Horizontal Thumbnail Strip */}
+        <div className="mb-12">
+          <div className="relative flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
+            {slides.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedIndex(
+                    (prev) => (prev - 1 + slides.length) % slides.length,
+                  )
+                }
+                aria-label={t("detail.galleryPrev")}
+                className="flex-shrink-0 mr-2 sm:mr-5 w-11 h-11 rounded-full bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark text-ink dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center transition-colors shadow-sm"
+              >
+                <i
+                  className="ri-arrow-left-s-line text-xl"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            )}
+
+            <div className="flex-1 flex items-center justify-center min-w-0">
+              {currentSlide ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(selectedIndex)}
+                  aria-label={t("detail.galleryOpen", {
+                    index: selectedIndex + 1,
+                    total: slides.length,
+                  })}
+                  className="group cursor-zoom-in rounded-2xl overflow-hidden focus-visible:outline-offset-4"
+                >
+                  <motion.img
+                    key={currentSlide._key}
+                    initial={{ opacity: 0.4, scale: 0.99 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.22, ease: "easeOut" }}
+                    src={resolveImage(currentSlide.src, "projects", 1600)}
+                    alt={currentCaption || title}
+                    className="block w-auto max-w-full max-h-[340px] sm:max-h-[460px] md:max-h-[520px] rounded-2xl border border-rule dark:border-rule-dark shadow-lg shadow-slate-900/10 dark:shadow-black/40"
+                  />
+                </button>
+              ) : (
+                <div className="w-full h-64 rounded-2xl border border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark flex items-center justify-center text-muted dark:text-muted-dark text-sm">
+                  {t("detail.noPreview")}
+                </div>
+              )}
+            </div>
+
+            {slides.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedIndex((prev) => (prev + 1) % slides.length)
+                }
+                aria-label={t("detail.galleryNext")}
+                className="flex-shrink-0 ml-2 sm:ml-5 w-11 h-11 rounded-full bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark text-ink dark:text-ink-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center transition-colors shadow-sm"
+              >
+                <i
+                  className="ri-arrow-right-s-line text-xl"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            )}
+          </div>
+
+          {slides.length > 1 && (
+            <div className="mt-5 flex flex-col items-center gap-3">
+              <div className="flex items-center gap-3 text-xs text-muted dark:text-muted-dark">
+                <p className="text-center">
+                  {currentCaption || t("detail.galleryHint")}
+                </p>
+                <span className="font-mono text-[11px] flex-shrink-0">
+                  {selectedIndex + 1} / {slides.length}
+                </span>
+              </div>
+
+              <div
+                className="max-w-full flex items-center justify-start sm:justify-center gap-3 overflow-x-auto py-1.5 px-2 snap-x snap-mandatory"
+                role="tablist"
+                aria-label={t("detail.gallery")}
+              >
+                {slides.map((slide, i) => {
+                  const isActive = i === selectedIndex;
+                  const slideCaption = slide.caption ? pick(slide.caption) : "";
+                  return (
+                    <button
+                      key={slide._key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={
+                        slideCaption ||
+                        t("detail.galleryOpen", {
+                          index: i + 1,
+                          total: slides.length,
+                        })
+                      }
+                      onClick={() => setSelectedIndex(i)}
+                      className={`snap-start flex-shrink-0 h-16 sm:h-20 w-auto rounded-lg overflow-hidden transition-all ${
+                        isActive
+                          ? "ring-2 ring-accent dark:ring-accent-dark ring-offset-2 ring-offset-paper dark:ring-offset-paper-dark opacity-100"
+                          : "opacity-55 hover:opacity-100 border border-rule dark:border-rule-dark"
+                      }`}
+                    >
+                      <img
+                        src={resolveImage(slide.src, "projects", 320)}
+                        alt={slideCaption || `${title} ${i + 1}`}
+                        loading="lazy"
+                        className="h-full w-auto max-w-[160px] object-cover block"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
@@ -162,51 +291,6 @@ const ProjectDetail = () => {
                 {pick(project.description)}
               </p>
             </section>
-
-            {/* Optional Screenshot Gallery (ready for CMS uploads) */}
-            {gallery.length > 0 && (
-              <section className="pt-8 border-t border-rule dark:border-rule-dark">
-                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark mb-2">
-                  {t("detail.gallery")}
-                </h2>
-                <p className="text-xs text-muted dark:text-muted-dark mb-5">
-                  {t("detail.galleryHint")}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {gallery.map((item, i) => {
-                    const src = typeof item === "string" ? item : item.src;
-                    const caption =
-                      typeof item === "string" ? "" : pick(item.caption);
-                    return (
-                      <button
-                        key={`${src}-${i}`}
-                        type="button"
-                        onClick={() => setActiveIndex(i)}
-                        aria-label={t("detail.galleryOpen", {
-                          index: i + 1,
-                          total: gallery.length,
-                        })}
-                        className="group text-left rounded-xl border border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark p-2 hover:border-accent dark:hover:border-accent-dark transition-colors"
-                      >
-                        <div className="aspect-[16/10] w-full rounded-lg overflow-hidden bg-paper dark:bg-paper-dark flex items-center justify-center">
-                          <img
-                            src={resolveProjectImage(src)}
-                            alt={caption || `${title} ${i + 1}`}
-                            loading="lazy"
-                            className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                          />
-                        </div>
-                        {caption && (
-                          <p className="mt-2 px-1 text-xs text-muted dark:text-muted-dark leading-snug">
-                            {caption}
-                          </p>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
 
             {project.problem && (
               <section className="pt-8 border-t border-rule dark:border-rule-dark">
@@ -405,7 +489,7 @@ const ProjectDetail = () => {
                       <div className="w-20 aspect-[4/3] rounded-lg overflow-hidden flex-shrink-0 border border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark p-1 flex items-center justify-center group-hover:border-accent dark:group-hover:border-accent-dark transition-colors">
                         {other.image ? (
                           <img
-                            src={resolveProjectImage(other.image)}
+                            src={resolveImage(other.image, "projects", 320)}
                             alt={pick(other.title)}
                             loading="lazy"
                             className="w-full h-full object-contain"
@@ -454,7 +538,7 @@ const ProjectDetail = () => {
           >
             <div className="w-full flex items-center justify-between text-white text-xs font-mono">
               <span>
-                {activeIndex + 1} / {gallery.length}
+                {activeIndex + 1} / {slides.length}
               </span>
               <button
                 type="button"
@@ -467,12 +551,12 @@ const ProjectDetail = () => {
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              {gallery.length > 1 && (
+              {slides.length > 1 && (
                 <button
                   type="button"
                   onClick={() =>
                     setActiveIndex(
-                      (prev) => (prev - 1 + gallery.length) % gallery.length,
+                      (prev) => (prev - 1 + slides.length) % slides.length,
                     )
                   }
                   aria-label={t("detail.galleryPrev")}
@@ -486,22 +570,19 @@ const ProjectDetail = () => {
               )}
 
               <img
-                src={resolveProjectImage(
-                  typeof activeItem === "string" ? activeItem : activeItem.src,
-                )}
+                src={resolveImage(activeItem.src, "projects", 1800)}
                 alt={
-                  (typeof activeItem === "string"
-                    ? ""
-                    : pick(activeItem.caption)) || `${title} ${activeIndex + 1}`
+                  (activeItem.caption ? pick(activeItem.caption) : "") ||
+                  `${title} ${activeIndex + 1}`
                 }
                 className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg border border-white/15"
               />
 
-              {gallery.length > 1 && (
+              {slides.length > 1 && (
                 <button
                   type="button"
                   onClick={() =>
-                    setActiveIndex((prev) => (prev + 1) % gallery.length)
+                    setActiveIndex((prev) => (prev + 1) % slides.length)
                   }
                   aria-label={t("detail.galleryNext")}
                   className="absolute right-0 sm:-right-14 w-11 h-11 rounded-lg bg-black/60 sm:bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
@@ -514,7 +595,7 @@ const ProjectDetail = () => {
               )}
             </div>
 
-            {typeof activeItem !== "string" && pick(activeItem.caption) && (
+            {activeItem.caption && pick(activeItem.caption) && (
               <p className="text-sm text-white/90 text-center max-w-2xl">
                 {pick(activeItem.caption)}
               </p>

@@ -67,6 +67,28 @@ const ProjectDetail = () => {
     };
   }, [slug, project, title]);
 
+  const nextSlideSrc =
+    slides.length > 1
+      ? resolveImage(slides[(selectedIndex + 1) % slides.length].src, "projects", 1000)
+      : "";
+  const prevSlideSrc =
+    slides.length > 1
+      ? resolveImage(
+          slides[(selectedIndex - 1 + slides.length) % slides.length].src,
+          "projects",
+          1000,
+        )
+      : "";
+
+  // Preload adjacent slides so clicking arrows or thumbnails switches instantly.
+  useEffect(() => {
+    [nextSlideSrc, prevSlideSrc].forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+    });
+  }, [nextSlideSrc, prevSlideSrc]);
+
   // Keyboard navigation for gallery lightbox
   useEffect(() => {
     if (activeIndex === null || slides.length === 0) return;
@@ -198,8 +220,9 @@ const ProjectDetail = () => {
                     initial={{ opacity: 0.4, scale: 0.99 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    src={resolveImage(currentSlide.src, "projects", 1600)}
+                    src={resolveImage(currentSlide.src, "projects", 1000)}
                     alt={currentCaption || title}
+                    decoding="async"
                     className="block w-auto max-w-full max-h-[340px] sm:max-h-[460px] md:max-h-[520px] rounded-2xl border border-rule dark:border-rule-dark shadow-lg shadow-slate-900/10 dark:shadow-black/40"
                   />
                 </button>
@@ -267,9 +290,10 @@ const ProjectDetail = () => {
                       }`}
                     >
                       <img
-                        src={resolveImage(slide.src, "projects", 320)}
+                        src={resolveImage(slide.src, "projects", 240)}
                         alt={slideCaption || `${title} ${i + 1}`}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-auto max-w-[160px] object-cover block"
                       />
                     </button>

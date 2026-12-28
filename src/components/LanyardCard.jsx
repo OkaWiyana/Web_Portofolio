@@ -5,15 +5,18 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import homeData from "../content/home/index.json";
+import { useLanguage } from "../context/LanguageContext";
+import { resolveImage, usePortfolioData } from "../lib/sanity";
 
 const STRAP_CENTER_X = 200;
 const STRAP_END_Y = 220; // Top edge of the ID card inside SVG coords (top shifted by -220px).
 
 const LanyardCard = () => {
-  const image = homeData.heroImage;
+  const { t } = useLanguage();
+  const { home } = usePortfolioData();
+  const image = home.heroImage;
   const name = "Oka Wiyana";
-  const role = homeData.roles?.[0] || "Software Engineer";
+  const role = home.roles?.[0] || "Software Engineer";
   const location = "Bali, ID";
 
   const x = useMotionValue(0);
@@ -131,7 +134,7 @@ const LanyardCard = () => {
       <motion.div
         tabIndex={0}
         role="button"
-        aria-label={`Kartu identitas ${name}. Seret atau tekan Enter untuk mengayunkan.`}
+        aria-label={t("hero.lanyardAria", { name })}
         onKeyDown={handleKeyboardSwing}
         drag
         dragElastic={{ top: 0.06, left: 0.5, right: 0.5, bottom: 0.45 }}
@@ -164,7 +167,7 @@ const LanyardCard = () => {
             aria-hidden="true"
           />
           <img
-            src={`/images/hero/${image}`}
+            src={resolveImage(image, "hero", 720)}
             alt={name}
             draggable={false}
             fetchPriority="high"
@@ -192,7 +195,7 @@ const LanyardCard = () => {
       </motion.div>
 
       <p className="mt-7 text-[11px] font-mono text-muted dark:text-muted-dark">
-        Tarik &amp; ayunkan kartu
+        {t("hero.lanyardHint")}
       </p>
     </div>
   );

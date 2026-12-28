@@ -1,16 +1,26 @@
 {
   "order": 5,
-  "role": "Publications and Documentation Coordinator",
+  "role": {
+    "id": "Koordinator Publikasi dan Dokumentasi",
+    "en": "Publications and Documentation Coordinator"
+  },
   "company": "Pong Cup Competition #8",
   "employmentType": "Part-time",
   "period": "Feb 2023 - May 2023",
   "location": "Badung, Bali",
   "workType": "Hybrid",
-  "description": [
-    "Merancang materi visual acara (spanduk, sertifikat, papan simbolis, nametag) agar selaras dengan tema menggunakan Photoshop, Illustrator, dan Canva",
-    "Memimpin tim desain dan dokumentasi secara langsung di lapangan selama acara berlangsung",
-    "Menyiapkan peralatan liputan serta mengelola pencadangan (backup) data dokumentasi"
-  ],
+  "description": {
+    "id": [
+      "Merancang materi visual acara (spanduk, sertifikat, papan simbolis, nametag) agar selaras dengan tema menggunakan Photoshop, Illustrator, dan Canva",
+      "Memimpin tim desain dan dokumentasi secara langsung di lapangan selama acara berlangsung",
+      "Menyiapkan peralatan liputan serta mengelola pencadangan (backup) data dokumentasi"
+    ],
+    "en": [
+      "Designed event visuals (banners, certificates, ceremonial boards, name tags) matching the event theme using Photoshop, Illustrator, and Canva",
+      "Led the design and documentation team on-site during the event",
+      "Prepared camera gear and managed documentation media backups"
+    ]
+  },
   "skills": ["Photoshop", "Adobe Ilustrator", "Canva", "CapCut"],
   "isCurrent": false
 }

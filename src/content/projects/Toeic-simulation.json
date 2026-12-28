@@ -1,17 +1,39 @@
 {
   "slug": "toeic-simulation",
-  "title": "TOEIC Prep Simulation (PNB CBT Platform)",
-  "description": "Platform Computer Based Testing (CBT) simulasi ujian TOEIC komprehensif untuk mahasiswa Politeknik Negeri Bali (PNB), dilengkapi sistem bank soal multi-part, streaming audio listening terproteksi, mode latihan mandiri (Self-Study), serta konversi skor standar TOEIC otomatis.",
-  "problem": "Sebelumnya, pelaksanaan try out dan persiapan ujian sertifikasi TOEIC di Politeknik Negeri Bali masih mengandalkan lembar jawab manual berbasis kertas atau platform pihak ketiga yang tidak terpusat. Hal ini menyulitkan pengawas dalam mendistribusikan token sesi ujian, menguras waktu panitia dalam mengoreksi ratusan lembar jawaban, serta membatasi mahasiswa untuk berlatih mandiri secara terstruktur sesuai format standar Listening dan Reading TOEIC.",
-  "features": [
-    "Realistic CBT Exam Engine: Antarmuka ujian digital interaktif dengan navigasi part soal, dan countdown timer otomatis yang mensimulasikan kondisi tes resmi 200 soal (100 Listening, 100 Reading).",
-    "Protected Audio Streaming (AWS S3): Penanganan berkas audio listening (Part 1-4) menggunakan cloud storage AWS S3 untuk menjamin stabilitas streaming dan mencegah kecurangan manipulasi file di browser.",
-    "Self-Study & Performance Evaluation: Fitur latihan mandiri yang memungkinkan mahasiswa berlatih per bagian/kategori soal kapan saja, dilengkapi riwayat pengerjaan dan analisis capaian kemampuan bahasa.",
-    "Multi-Role System (Admin, Petugas, & Mahasiswa): Sistem otentikasi multi-level; Admin mengelola bank soal dan jadwal sesi, Petugas dapat mengelola bank soal dan peserta, dan Mahasiswa mengerjakan ujian sesuai token aktif.",
-    "Automated TOEIC Score Conversion: Algoritma otomatis yang mengonversi akumulasi jawaban benar peserta ke skala skor standar TOEIC (10 - 990) secara instan sesaat setelah ujian diselesaikan.",
-    "Bulk Export: Ekspor rekapitulasi nilai massal per sesi ke Excel (Maatwebsite Excel), cetak hasil skor format PDF (DOMPDF), dan paket arsip ZIP."
-  ],
-  "impact": "Mendigitalisasi pelaksanaan simulasi TOEIC bagi ratusan mahasiswa PNB per sesi, meniadakan biaya penggandaan kertas ujian, memangkas waktu rekapitulasi nilai dari berhari-hari menjadi hitungan detik, serta meningkatkan kesiapan mahasiswa menghadapi tes sertifikasi internasional.",
+  "title": {
+    "id": "TOEIC Prep Simulation (PNB CBT Platform)",
+    "en": "TOEIC Prep Simulation (PNB CBT Platform)"
+  },
+  "description": {
+    "id": "Platform Computer Based Testing (CBT) simulasi ujian TOEIC komprehensif untuk mahasiswa Politeknik Negeri Bali (PNB), dilengkapi sistem bank soal multi-part, streaming audio listening terproteksi, mode latihan mandiri (Self-Study), serta konversi skor standar TOEIC otomatis.",
+    "en": "A Computer Based Testing (CBT) TOEIC simulation platform for Politeknik Negeri Bali (PNB) students featuring a multi-part question bank, protected listening audio streaming, self-study mode, and automatic TOEIC score conversion."
+  },
+  "problem": {
+    "id": "Sebelumnya, pelaksanaan try out dan persiapan ujian sertifikasi TOEIC di Politeknik Negeri Bali masih mengandalkan lembar jawab manual berbasis kertas atau platform pihak ketiga yang tidak terpusat. Hal ini menyulitkan pengawas dalam mendistribusikan token sesi ujian, menguras waktu panitia dalam mengoreksi ratusan lembar jawaban, serta membatasi mahasiswa untuk berlatih mandiri secara terstruktur sesuai format standar Listening dan Reading TOEIC.",
+    "en": "Previously, TOEIC mock exams at Politeknik Negeri Bali relied on paper answer sheets or fragmented third-party tools. This made session token distribution difficult, forced manual grading of hundreds of sheets, and limited structured self-practice."
+  },
+  "features": {
+    "id": [
+      "Realistic CBT Exam Engine: Antarmuka ujian digital interaktif dengan navigasi part soal, dan countdown timer otomatis yang mensimulasikan kondisi tes resmi 200 soal (100 Listening, 100 Reading).",
+      "Protected Audio Streaming (AWS S3): Penanganan berkas audio listening (Part 1-4) menggunakan cloud storage AWS S3 untuk menjamin stabilitas streaming dan mencegah kecurangan manipulasi file di browser.",
+      "Self-Study & Performance Evaluation: Fitur latihan mandiri yang memungkinkan mahasiswa berlatih per bagian/kategori soal kapan saja, dilengkapi riwayat pengerjaan dan analisis capaian kemampuan bahasa.",
+      "Multi-Role System (Admin, Petugas, & Mahasiswa): Sistem otentikasi multi-level; Admin mengelola bank soal dan jadwal sesi, Petugas dapat mengelola bank soal dan peserta, dan Mahasiswa mengerjakan ujian sesuai token aktif.",
+      "Automated TOEIC Score Conversion: Algoritma otomatis yang mengonversi akumulasi jawaban benar peserta ke skala skor standar TOEIC (10 - 990) secara instan sesaat setelah ujian diselesaikan.",
+      "Bulk Export: Ekspor rekapitulasi nilai massal per sesi ke Excel (Maatwebsite Excel), cetak hasil skor format PDF (DOMPDF), dan paket arsip ZIP."
+    ],
+    "en": [
+      "Realistic CBT Exam Engine: Interactive digital exam interface with part navigation and countdown timer simulating the official 200-question format (100 Listening, 100 Reading).",
+      "Protected Audio Streaming (AWS S3): Serves listening audio files (Parts 1-4) from AWS S3 for reliable streaming and protection against browser-side tampering.",
+      "Self-Study & Performance Evaluation: Lets students practice per section anytime, with attempt history and progress tracking.",
+      "Multi-Role System (Admin, Proctor & Student): Multi-level auth where Admins manage question banks and schedules, Proctors manage questions and participants, and Students join exams via active tokens.",
+      "Automated TOEIC Score Conversion: Converts raw correct answers into the standard TOEIC scale (10 - 990) immediately after submission.",
+      "Bulk Export: Exports per-session grade recaps to Excel (Maatwebsite Excel), printable PDF score reports (DOMPDF), and ZIP archives."
+    ]
+  },
+  "impact": {
+    "id": "Mendigitalisasi pelaksanaan simulasi TOEIC bagi ratusan mahasiswa PNB per sesi, meniadakan biaya penggandaan kertas ujian, memangkas waktu rekapitulasi nilai dari berhari-hari menjadi hitungan detik, serta meningkatkan kesiapan mahasiswa menghadapi tes sertifikasi internasional.",
+    "en": "Digitized TOEIC mock exams for hundreds of PNB students per session, removed paper printing costs, reduced grade recap time from days to seconds, and helped students prepare for certification."
+  },
   "image": "toeic.webp",
   "tech": [
     "Laravel 11",

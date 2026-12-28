@@ -1,6 +1,9 @@
 {
   "email": "gungwiyana@gmail.com",
-  "heroText": "Bridging technology, design, and visual arts to create impactful digital products",
+  "heroText": {
+    "id": "Menghubungkan teknologi, desain, dan fotografi untuk membangun produk digital yang bermanfaat.",
+    "en": "Bridging technology, design, and photography to build practical digital products."
+  },
   "roles": [
     "Software Engineer",
     "Web Developer",

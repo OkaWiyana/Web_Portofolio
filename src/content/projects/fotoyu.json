@@ -1,17 +1,39 @@
 {
   "slug": "fotoyu-auto",
-  "title": "Fotoyu Auto Uploader",
-  "description": "Aplikasi desktop berbasis Python untuk otomatisasi proses unggah (upload) foto dan video secara massal ke platform Fotoyu dengan antarmuka grafis (GUI) modern.",
-  "problem": "Dibuat khusus untuk membantu fotografer sport dan kreator Fotoyu yang harus mengunggah ribuan foto dan video setiap selesai acara, mengeliminasi proses pengisian formulir dan klik manual berulang kali di browser.",
-  "features": [
-    "Antarmuka Pengguna Modern (CustomTkinter) dengan tema gelap elegan dan pemantauan timer waktu berjalan secara real-time.",
-    "Upload Paralel Multi-Worker menggunakan Playwright Chromium untuk memaksimalkan throughput kecepatan unggah.",
-    "Dukungan Upload Video (MP4) dengan sistem prioritas pemrosesan terpisah tanpa mengganggu antrean foto.",
-    "Manajemen Antrean Cerdas dengan auto-scan folder, pembagian batch otomatis, serta penanganan error dan auto-retry otomatis.",
-    "Sesi Login Persisten (cookies & disk storage) sehingga tidak perlu repot melakukan login ulang setiap kali aplikasi dibuka.",
-    "Optimasi Performa Browser dengan pemblokiran aset berat (gambar, video, font) untuk menghemat bandwidth dan mempercepat proses."
-  ],
-  "impact": "Mampu memproses dan mengunggah puluhan ribu foto dalam satu kali konfigurasi. Tersedia dalam versi siap pakai (.exe) untuk Windows 10/11 serta kompatibel lintas platform (macOS/Linux) via source code.",
+  "title": {
+    "id": "Fotoyu Auto Uploader",
+    "en": "Fotoyu Auto Uploader"
+  },
+  "description": {
+    "id": "Aplikasi desktop berbasis Python untuk otomatisasi proses unggah (upload) foto dan video secara massal ke platform Fotoyu dengan antarmuka grafis (GUI) modern.",
+    "en": "A Python desktop application with a modern GUI that automates bulk photo and video uploads to the Fotoyu platform."
+  },
+  "problem": {
+    "id": "Dibuat khusus untuk membantu fotografer sport dan kreator Fotoyu yang harus mengunggah ribuan foto dan video setiap selesai acara, mengeliminasi proses pengisian formulir dan klik manual berulang kali di browser.",
+    "en": "Built for sports photographers and Fotoyu creators who upload thousands of photos and videos after every event, eliminating repetitive manual form filling and clicks in the browser."
+  },
+  "features": {
+    "id": [
+      "Antarmuka Pengguna Modern (CustomTkinter) dengan tema gelap elegan dan pemantauan timer waktu berjalan secara real-time.",
+      "Upload Paralel Multi-Worker menggunakan Playwright Chromium untuk memaksimalkan throughput kecepatan unggah.",
+      "Dukungan Upload Video (MP4) dengan sistem prioritas pemrosesan terpisah tanpa mengganggu antrean foto.",
+      "Manajemen Antrean Cerdas dengan auto-scan folder, pembagian batch otomatis, serta penanganan error dan auto-retry otomatis.",
+      "Sesi Login Persisten (cookies & disk storage) sehingga tidak perlu repot melakukan login ulang setiap kali aplikasi dibuka.",
+      "Optimasi Performa Browser dengan pemblokiran aset berat (gambar, video, font) untuk menghemat bandwidth dan mempercepat proses."
+    ],
+    "en": [
+      "CustomTkinter desktop interface with dark theme and live elapsed-time tracking.",
+      "Parallel multi-worker uploads powered by Playwright Chromium for faster batch throughput.",
+      "MP4 video upload support with a separate priority queue so photo batches are not blocked.",
+      "Queue management with automatic folder scanning, batch splitting, error handling, and auto-retry.",
+      "Persistent login sessions (cookies and disk storage) so users do not have to sign in every run.",
+      "Browser resource blocking (images, videos, fonts) to reduce bandwidth usage and speed up automation."
+    ]
+  },
+  "impact": {
+    "id": "Mampu memproses dan mengunggah puluhan ribu foto dalam satu kali konfigurasi. Tersedia dalam versi siap pakai (.exe) untuk Windows 10/11 serta kompatibel lintas platform (macOS/Linux) via source code.",
+    "en": "Handles tens of thousands of photos in a single configured run. Available as a ready-to-use Windows 10/11 executable (.exe) and cross-platform (macOS/Linux) via source code."
+  },
   "image": "fotoyu auto.webp",
   "tech": [
     "Python",

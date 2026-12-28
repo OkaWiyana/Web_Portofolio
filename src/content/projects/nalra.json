@@ -1,17 +1,39 @@
 {
   "slug": "nalra",
-  "title": "Nalra - Pencatat Keuangan Pribadi",
-  "description": "Aplikasi mobile pencatat keuangan pribadi berbasis Android yang tenang, bebas iklan, dan berjalan sepenuhnya offline di perangkat pengguna menggunakan SQLite lokal. Dirancang seperti jurnal yang rapi untuk membantu memantau arus uang harian, aset bersih, dan statistik pengeluaran secara jelas.",
-  "problem": "Banyak aplikasi pencatat keuangan dipenuhi iklan, memakai istilah akuntansi yang kaku, serta menampilkan antarmuka yang terlalu ramai sehingga melelahkan untuk digunakan setiap hari. Selain itu, sebagian besar aplikasi mengharuskan pengguna membuat akun dan menyimpan catatan keuangan pribadi di server pihak ketiga.",
-  "features": [
-    "Transaksi Harian, Kalender & Tahunan: Catat pengeluaran, pemasukan, dan pindah saldo antar-aset dengan form ringkas, saran riwayat ketikan terakhir, serta lampiran foto bukti nota.",
-    "Statistik Arus Kas: Filter periode harian, mingguan, bulanan, atau tahunan, filter per aset, pencarian catatan berdasarkan kata kunci, dan rincian per kategori.",
-    "Aset & Kantong: Kelola tunai, rekening bank, e-wallet, tabungan, investasi, hingga pinjaman dalam satu ringkasan Aset Bersih lengkap dengan grafik arus uang tiap aset.",
-    "Kategori & Ikon Fleksibel: Tambah atau ubah kategori sesuai kebutuhan, aktifkan sub-kategori pada kategori tertentu bila diperlukan, dan cari ikon dengan cepat.",
-    "Privasi Offline-First & Backup Mandiri: Seluruh data tersimpan lokal di perangkat tanpa akun atau server luar, mendukung impor file backup .mmbak dari Realbyte Money Manager tanpa duplikasi serta ekspor cadangan dan laporan CSV.",
-    "Tema Otomatis & Cek Pembaruan: Mengikuti tema terang/gelap perangkat (bisa diatur manual), dan mendukung pemeriksaan pembaruan rilis APK langsung dari menu Pengaturan tanpa menghapus data."
-  ],
-  "impact": "Menghadirkan pengalaman pencatatan keuangan pribadi yang cepat, bebas iklan, dan menjaga privasi data sepenuhnya di perangkat pengguna, serta mempermudah migrasi riwayat catatan dari aplikasi lain melalui impor .mmbak dan distribusi Android APK gratis.",
+  "title": {
+    "id": "Nalra - Pencatat Keuangan Pribadi",
+    "en": "Nalra - Personal Finance Tracker"
+  },
+  "description": {
+    "id": "Aplikasi mobile pencatat keuangan pribadi berbasis Android yang tenang, bebas iklan, dan berjalan sepenuhnya offline di perangkat pengguna menggunakan SQLite lokal. Dirancang seperti jurnal yang rapi untuk membantu memantau arus uang harian, aset bersih, dan statistik pengeluaran secara jelas.",
+    "en": "A calm, ad-free, offline-first Android personal finance app backed by local SQLite. Designed like a tidy journal to track daily cash flow, net assets, and spending statistics clearly."
+  },
+  "problem": {
+    "id": "Banyak aplikasi pencatat keuangan dipenuhi iklan, memakai istilah akuntansi yang kaku, serta menampilkan antarmuka yang terlalu ramai sehingga melelahkan untuk digunakan setiap hari. Selain itu, sebagian besar aplikasi mengharuskan pengguna membuat akun dan menyimpan catatan keuangan pribadi di server pihak ketiga.",
+    "en": "Many finance apps are crowded with ads, rigid accounting jargon, and noisy dashboards that feel tiring to use daily. Most also require accounts and store personal financial records on third-party servers."
+  },
+  "features": {
+    "id": [
+      "Transaksi Harian, Kalender & Tahunan: Catat pengeluaran, pemasukan, dan pindah saldo antar-aset dengan form ringkas, saran riwayat ketikan terakhir, serta lampiran foto bukti nota.",
+      "Statistik Arus Kas: Filter periode harian, mingguan, bulanan, atau tahunan, filter per aset, pencarian catatan berdasarkan kata kunci, dan rincian per kategori.",
+      "Aset & Kantong: Kelola tunai, rekening bank, e-wallet, tabungan, investasi, hingga pinjaman dalam satu ringkasan Aset Bersih lengkap dengan grafik arus uang tiap aset.",
+      "Kategori & Ikon Fleksibel: Tambah atau ubah kategori sesuai kebutuhan, aktifkan sub-kategori pada kategori tertentu bila diperlukan, dan cari ikon dengan cepat.",
+      "Privasi Offline-First & Backup Mandiri: Seluruh data tersimpan lokal di perangkat tanpa akun atau server luar, mendukung impor file backup .mmbak dari Realbyte Money Manager tanpa duplikasi serta ekspor cadangan dan laporan CSV.",
+      "Tema Otomatis & Cek Pembaruan: Mengikuti tema terang/gelap perangkat (bisa diatur manual), dan mendukung pemeriksaan pembaruan rilis APK langsung dari menu Pengaturan tanpa menghapus data."
+    ],
+    "en": [
+      "Daily, Calendar & Yearly Transactions: Record expenses, income, and transfers with a compact form, recent-input suggestions, and receipt photo attachments.",
+      "Cash Flow Statistics: Filter by day, week, month, or year, filter per asset, search notes by keyword, and inspect category breakdowns.",
+      "Assets & Accounts: Track cash, bank accounts, e-wallets, savings, investments, and loans in one Net Assets summary with per-asset cash flow charts.",
+      "Flexible Categories & Icons: Add or edit categories, enable optional sub-categories per category, and search icons quickly.",
+      "Offline-First Privacy & Backups: All records stay on-device with no account or external server; supports duplicate-safe .mmbak import from Realbyte Money Manager plus manual backups and CSV exports.",
+      "Automatic Theme & In-App Updates: Follows system light/dark mode (or manual override) and checks new APK releases from Settings without wiping local data."
+    ]
+  },
+  "impact": {
+    "id": "Menghadirkan pengalaman pencatatan keuangan pribadi yang cepat, bebas iklan, dan menjaga privasi data sepenuhnya di perangkat pengguna, serta mempermudah migrasi riwayat catatan dari aplikasi lain melalui impor .mmbak dan distribusi Android APK gratis.",
+    "en": "Provides a fast, ad-free, private personal finance workflow on-device, with smooth history migration through .mmbak imports and free Android APK distribution."
+  },
   "image": "nalra-logo.webp",
   "tech": [
     "React Native",
@@ -23,6 +45,9 @@
   ],
   "github": "https://github.com/OkaWiyana/nalra",
   "download": "https://github.com/OkaWiyana/nalra/releases/latest",
-  "downloadLabel": "Rilis terbaru (Android APK)",
+  "downloadLabel": {
+    "id": "Rilis terbaru (Android APK)",
+    "en": "Latest release (Android APK)"
+  },
   "link": "https://github.com/OkaWiyana/nalra"
 }

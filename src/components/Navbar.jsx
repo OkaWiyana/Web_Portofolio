@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState("dark");
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
     if (
@@ -50,12 +52,12 @@ const Navbar = () => {
   }, [isOpen]);
 
   const navLinks = [
-    { name: "Home", href: "/#home" },
-    { name: "About", href: "/#about" },
-    { name: "Skills", href: "/#skills" },
-    { name: "Experience", href: "/#experience" },
-    { name: "Projects", href: "/#projects" },
-    { name: "Contact", href: "/#contact" },
+    { name: t("nav.home"), href: "/#home" },
+    { name: t("nav.about"), href: "/#about" },
+    { name: t("nav.skills"), href: "/#skills" },
+    { name: t("nav.experience"), href: "/#experience" },
+    { name: t("nav.projects"), href: "/#projects" },
+    { name: t("nav.contact"), href: "/#contact" },
   ];
 
   return (
@@ -79,7 +81,7 @@ const Navbar = () => {
         <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
               className="px-3 min-h-[44px] inline-flex items-center text-sm font-medium text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors relative group"
             >
@@ -90,11 +92,26 @@ const Navbar = () => {
 
           <button
             type="button"
+            onClick={toggleLang}
+            aria-label={t("nav.switchLang")}
+            className="ml-3 h-11 px-3 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink dark:text-ink-dark transition-colors"
+          >
+            <span className={lang === "id" ? "text-accent dark:text-accent-dark font-semibold" : "text-muted dark:text-muted-dark"}>
+              ID
+            </span>
+            <span className="text-rule dark:text-rule-dark" aria-hidden="true">
+              /
+            </span>
+            <span className={lang === "en" ? "text-accent dark:text-accent-dark font-semibold" : "text-muted dark:text-muted-dark"}>
+              EN
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
-            className="ml-3 w-11 h-11 rounded-full border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
+            className="ml-2 w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
+            aria-label={theme === "dark" ? t("nav.toLight") : t("nav.toDark")}
           >
             {theme === "dark" ? (
               <i className="ri-sun-line text-lg" aria-hidden="true"></i>
@@ -108,11 +125,26 @@ const Navbar = () => {
         <div className="lg:hidden flex items-center gap-2">
           <button
             type="button"
+            onClick={toggleLang}
+            aria-label={t("nav.switchLang")}
+            className="h-11 px-2.5 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark inline-flex items-center gap-1 text-xs font-mono font-medium text-ink dark:text-ink-dark transition-colors"
+          >
+            <span className={lang === "id" ? "text-accent dark:text-accent-dark font-semibold" : "text-muted dark:text-muted-dark"}>
+              ID
+            </span>
+            <span className="text-rule dark:text-rule-dark" aria-hidden="true">
+              /
+            </span>
+            <span className={lang === "en" ? "text-accent dark:text-accent-dark font-semibold" : "text-muted dark:text-muted-dark"}>
+              EN
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             className="w-11 h-11 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark hover:border-accent dark:hover:border-accent-dark flex items-center justify-center text-ink dark:text-ink-dark transition-colors"
-            aria-label={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
+            aria-label={theme === "dark" ? t("nav.toLight") : t("nav.toDark")}
           >
             {theme === "dark" ? (
               <i className="ri-sun-line text-lg" aria-hidden="true"></i>
@@ -123,12 +155,11 @@ const Navbar = () => {
 
           <button
             type="button"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={isOpen}
             className="h-11 px-3 rounded-lg border border-control-border dark:border-control-border-dark bg-transparent hover:bg-surface dark:hover:bg-surface-dark inline-flex items-center gap-2 text-sm font-medium text-ink dark:text-ink-dark transition-colors"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {/* <span>{isOpen ? "Close" : "Menu"}</span> */}
             <i
               className={`text-lg ${isOpen ? "ri-close-line" : "ri-menu-line"}`}
               aria-hidden="true"
@@ -150,7 +181,7 @@ const Navbar = () => {
             <div className="px-5 sm:px-8 py-3 flex flex-col divide-y divide-rule dark:divide-rule-dark">
               {navLinks.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   className="min-h-[48px] flex items-center justify-between text-base font-medium text-ink dark:text-ink-dark hover:text-accent dark:hover:text-accent-dark transition-colors"
                   onClick={() => setIsOpen(false)}

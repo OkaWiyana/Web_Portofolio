@@ -1,17 +1,39 @@
 {
   "slug": "drive-face-finder",
-  "title": "Drive Face Finder (AI Photo Search)",
-  "description": "Aplikasi web pencarian foto berbasis kecerdasan buatan (Face Recognition AI) ultra-ringan tanpa database (Zero-Database, Client-Side AI) yang membantu pengguna menemukan foto diri secara instan di dalam folder publik Google Drive (wisuda, lari/marathon, seminar, konser, atau gathering) dengan jaminan privasi 100% aman.",
-  "problem": "Mencari foto diri di antara ribuan foto dokumentasi acara (seperti event marathon, wisuda universitas, festival musik, atau seminar) yang dibagikan melalui link folder Google Drive publik sangat melelahkan dan memakan waktu berjam-jam karena harus memeriksa foto satu per satu secara manual. Selain itu, pengguna sering ragu menggunakan platform pihak ketiga yang mewajibkan upload foto wajah ke server asing karena khawatir data biometrik privasi mereka disalahgunakan.",
-  "features": [
-    "Client-Side Face Recognition AI: Ekstraksi vektor wajah (128-float descriptors) dan pencocokan Euclidean distance dijalankan 100% di peramban pengguna via WebAssembly/WebGL (@vladmandic/face-api) tanpa pernah mengirimkan foto atau data biometrik ke server manapun.",
-    "Google Drive Public Folder & Sub-Folder Scan: Cukup tempel tautan folder Google Drive publik, sistem akan memindai dan membaca seluruh direktori utama hingga sub-folder di dalamnya secara rekursif dan otomatis.",
-    "Multi-Angle Face Enrollment: Ambil foto selfie langsung via webcam atau unggah beberapa foto sekaligus dari berbagai sudut (depan, miring, tersenyum) untuk memaksimalkan akurasi pengenalan.",
-    "Real-Time Tolerance Adjustment: Pengaturan slider sensitivitas kemiripan (threshold 0.36 – 0.50) dengan preset instan (Sangat Ketat 0.38, Standar Akurat 0.42, Fleksibel 0.46) yang langsung memperbarui galeri hasil secara instan tanpa perlu scan ulang.",
-    "Smart Client Caching (IndexedDB): Penyimpanan cache vektor deskriptor wajah di browser lokal (idb-keyval), membuat pemindaian berikutnya pada folder yang sama berjalan instan.",
-    "Live Streaming Progress & Modal Preview: Indikator progress bar pemindaian real-time yang memunculkan foto cocok satu per satu, lengkap dengan modal preview resolusi tinggi, bounding box wajah, dan tombol unduh langsung dari Google Drive."
-  ],
-  "impact": "Memangkas waktu pencarian foto diri di folder ribuan dokumentasi acara dari berjam-jam menjadi beberapa detik saja tanpa perlu instalasi aplikasi, serta menjamin privasi biometrik pengguna tetap 100% terjaga di perangkat masing-masing.",
+  "title": {
+    "id": "Drive Face Finder (AI Photo Search)",
+    "en": "Drive Face Finder (AI Photo Search)"
+  },
+  "description": {
+    "id": "Aplikasi web pencarian foto berbasis kecerdasan buatan (Face Recognition AI) ultra-ringan tanpa database (Zero-Database, Client-Side AI) yang membantu pengguna menemukan foto diri secara instan di dalam folder publik Google Drive (wisuda, lari/marathon, seminar, konser, atau gathering) dengan jaminan privasi 100% aman.",
+    "en": "A lightweight, zero-database client-side face recognition web app that helps users find their own photos inside public Google Drive folders (graduations, marathons, seminars, concerts, or gatherings) while keeping biometric data entirely in the browser."
+  },
+  "problem": {
+    "id": "Mencari foto diri di antara ribuan foto dokumentasi acara (seperti event marathon, wisuda universitas, festival musik, atau seminar) yang dibagikan melalui link folder Google Drive publik sangat melelahkan dan memakan waktu berjam-jam karena harus memeriksa foto satu per satu secara manual. Selain itu, pengguna sering ragu menggunakan platform pihak ketiga yang mewajibkan upload foto wajah ke server asing karena khawatir data biometrik privasi mereka disalahgunakan.",
+    "en": "Finding yourself among thousands of event photos shared through a public Google Drive link takes hours of manual scrolling. Many users also hesitate to upload face photos to third-party servers due to biometric privacy concerns."
+  },
+  "features": {
+    "id": [
+      "Client-Side Face Recognition AI: Ekstraksi vektor wajah (128-float descriptors) dan pencocokan Euclidean distance dijalankan 100% di peramban pengguna via WebAssembly/WebGL (@vladmandic/face-api) tanpa pernah mengirimkan foto atau data biometrik ke server manapun.",
+      "Google Drive Public Folder & Sub-Folder Scan: Cukup tempel tautan folder Google Drive publik, sistem akan memindai dan membaca seluruh direktori utama hingga sub-folder di dalamnya secara rekursif dan otomatis.",
+      "Multi-Angle Face Enrollment: Ambil foto selfie langsung via webcam atau unggah beberapa foto sekaligus dari berbagai sudut (depan, miring, tersenyum) untuk memaksimalkan akurasi pengenalan.",
+      "Real-Time Tolerance Adjustment: Pengaturan slider sensitivitas kemiripan (threshold 0.36 - 0.50) dengan preset instan (Sangat Ketat 0.38, Standar Akurat 0.42, Fleksibel 0.46) yang langsung memperbarui galeri hasil secara instan tanpa perlu scan ulang.",
+      "Smart Client Caching (IndexedDB): Penyimpanan cache vektor deskriptor wajah di browser lokal (idb-keyval), membuat pemindaian berikutnya pada folder yang sama berjalan instan.",
+      "Live Streaming Progress & Modal Preview: Indikator progress bar pemindaian real-time yang memunculkan foto cocok satu per satu, lengkap dengan modal preview resolusi tinggi, bounding box wajah, dan tombol unduh langsung dari Google Drive."
+    ],
+    "en": [
+      "Client-Side Face Recognition AI: Extracts 128-float face descriptors and runs Euclidean distance matching 100% inside the browser via WebAssembly/WebGL (@vladmandic/face-api) without sending photos or biometric data to any server.",
+      "Google Drive Public Folder & Sub-Folder Scan: Paste a public Google Drive folder URL to recursively scan the root directory and all nested sub-folders automatically.",
+      "Multi-Angle Face Enrollment: Capture selfies from a webcam or upload multiple reference photos from different angles to improve matching accuracy.",
+      "Real-Time Tolerance Adjustment: Adjust similarity threshold (0.36 - 0.50) with presets (Strict 0.38, Balanced 0.42, Flexible 0.46) to update results immediately without rescanning.",
+      "Smart Client Caching (IndexedDB): Caches face descriptor vectors locally (idb-keyval) so repeat scans of the same folder finish much faster.",
+      "Live Streaming Progress & Modal Preview: Real-time progress bar that displays matches as they are found, with a high-resolution modal preview, face bounding boxes, and direct Google Drive download."
+    ]
+  },
+  "impact": {
+    "id": "Memangkas waktu pencarian foto diri di folder ribuan dokumentasi acara dari berjam-jam menjadi beberapa detik saja tanpa perlu instalasi aplikasi, serta menjamin privasi biometrik pengguna tetap 100% terjaga di perangkat masing-masing.",
+    "en": "Cuts photo lookup time inside large event folders from hours to seconds with no installation required, while keeping face data on the user's own device."
+  },
   "image": "drive-face-finder.webp",
   "tech": [
     "Next.js 16 (App Router)",

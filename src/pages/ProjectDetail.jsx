@@ -69,14 +69,20 @@ const ProjectDetail = () => {
 
   const nextSlideSrc =
     slides.length > 1
-      ? resolveImage(slides[(selectedIndex + 1) % slides.length].src, "projects", 1000)
+      ? resolveImage(
+          slides[(selectedIndex + 1) % slides.length].src,
+          "projects",
+          1800,
+          92,
+        )
       : "";
   const prevSlideSrc =
     slides.length > 1
       ? resolveImage(
           slides[(selectedIndex - 1 + slides.length) % slides.length].src,
           "projects",
-          1000,
+          1800,
+          92,
         )
       : "";
 
@@ -220,7 +226,7 @@ const ProjectDetail = () => {
                     initial={{ opacity: 0.4, scale: 0.99 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    src={resolveImage(currentSlide.src, "projects", 1000)}
+                    src={resolveImage(currentSlide.src, "projects", 1800, 92)}
                     alt={currentCaption || title}
                     decoding="async"
                     className="block w-auto max-w-full max-h-[340px] sm:max-h-[460px] md:max-h-[520px] rounded-2xl border border-rule dark:border-rule-dark shadow-lg shadow-slate-900/10 dark:shadow-black/40"
@@ -290,7 +296,7 @@ const ProjectDetail = () => {
                       }`}
                     >
                       <img
-                        src={resolveImage(slide.src, "projects", 240)}
+                        src={resolveImage(slide.src, "projects", 360, 85)}
                         alt={slideCaption || `${title} ${i + 1}`}
                         loading="lazy"
                         decoding="async"
@@ -594,7 +600,7 @@ const ProjectDetail = () => {
               )}
 
               <img
-                src={resolveImage(activeItem.src, "projects", 1800)}
+                src={resolveImage(activeItem.src, "projects", 2200, 95)}
                 alt={
                   (activeItem.caption ? pick(activeItem.caption) : "") ||
                   `${title} ${activeIndex + 1}`

@@ -26,17 +26,17 @@ const PROJECT_ID = import.meta.env.VITE_SANITY_PROJECT_ID;
 const DATASET = import.meta.env.VITE_SANITY_DATASET || "production";
 const API_VERSION = "2026-02-01";
 
-// Explicitly serve lightweight WebP from Sanity CDN with balanced compression.
-export function optimizeSanityImage(url, width) {
+// Serve crisp WebP from Sanity CDN without upscaling or mushy text compression.
+export function optimizeSanityImage(url, width, quality = 92) {
   if (!url || !/^https:\/\/cdn\.sanity\.io\//.test(url)) return url;
   const sep = url.includes("?") ? "&" : "?";
-  const w = width ? `&w=${width}` : "";
-  return `${url}${sep}fm=webp&q=75${w}`;
+  const w = width ? `&w=${width}&fit=max` : "";
+  return `${url}${sep}fm=webp&q=${quality}${w}`;
 }
 
-export function resolveImage(src, folder, width) {
+export function resolveImage(src, folder, width, quality) {
   if (!src) return "";
-  if (/^https?:\/\//.test(src)) return optimizeSanityImage(src, width);
+  if (/^https?:\/\//.test(src)) return optimizeSanityImage(src, width, quality);
   return `/images/${folder}/${src}`;
 }
 

@@ -547,9 +547,6 @@ const Homepage = () => {
                     )}
                   </div>
                   <div className="md:col-span-6 lg:col-span-5 px-1 lg:px-2">
-                    <span className="font-mono text-xs text-accent dark:text-accent-dark block mb-2">
-                      01
-                    </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-tight mb-4">
                       {pick(featuredProject.title)}
                     </h3>
@@ -565,7 +562,7 @@ const Homepage = () => {
 
               {secondaryProjects.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-                  {secondaryProjects.map((project, index) => (
+                  {secondaryProjects.map((project) => (
                     <Link
                       key={project.slug}
                       to={`/projects/${project.slug}`}
@@ -586,9 +583,6 @@ const Homepage = () => {
                         )}
                       </div>
                       <div className="flex-1 flex flex-col px-1">
-                        <span className="font-mono text-xs text-accent dark:text-accent-dark mb-1.5">
-                          {String(index + 2).padStart(2, "0")}
-                        </span>
                         <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
                           {pick(project.title)}
                         </h3>
@@ -606,7 +600,7 @@ const Homepage = () => {
 
               {archiveProjects.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-                  {archiveProjects.map((project, index) => (
+                  {archiveProjects.map((project) => (
                     <Link
                       key={project.slug}
                       to={`/projects/${project.slug}`}
@@ -627,9 +621,6 @@ const Homepage = () => {
                         )}
                       </div>
                       <div className="flex-1 flex flex-col px-0.5">
-                        <span className="font-mono text-xs text-accent dark:text-accent-dark mb-1.5">
-                          {String(index + 4).padStart(2, "0")}
-                        </span>
                         <h3 className="font-display text-xl font-bold tracking-[-0.015em] text-ink dark:text-ink-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors leading-snug mb-2">
                           {pick(project.title)}
                         </h3>
